@@ -9,45 +9,73 @@
 import UIKit
 import CoreData
 
-class ViewController: UIViewController, UITableViewDataSource, UITableViewDelegate {
+class ViewController: UIViewController,
+                      UITableViewDataSource,
+                      UITableViewDelegate,
+                      ContactFormViewControllerDelegate {
 
     /*
      Giriş ekranında kişi listesi bulunacak.
-     Ekranın sağ üst köşesindeki + butonuna basıldığında yeni kişi ekleme sayfası açılacak.
-     Yeni ekleme sayfasında kişilerin ad, soyad, eposta bilgileri alınacak ve kaydet butonuna basıldığında bilgiler veritabanına kaydedilecek.
-     Kayıt işlemi sonrası giriş ekranına geri dönülecek ve yeni kişi listeye eklenecek.
-     Listede veriler alfabetik olarak sıralı gelecek.
-     Listedeki elemana basıldığında düzenleme ekranına gidilecek ve kişiler güncellenecek.
-     Düzenleme ekranı yeni ekleme ekranı ile aynı tasarıma sahip olacak.
-     Listedeki eleman sola çekildiğinde silinebilecek.
+     Giriş ekranındaki + butonuyla yeni kişi eklenebilecek.
+     Kişiler alfabetik olarak sıralanacak.
+     Kişiye basıldığında düzenleme ekranı açılacak.
+     Kişi sola çekildiğinde silinebilecek.
      */
 
     @IBOutlet weak var contactsTableView: UITableView!
 
     var contacts: [Contact] = []
 
-    // Pagination
+    // MARK: - Pagination
+
     private let pageSize = 20
     private var currentPage = 0
     private var isLoading = false
     private var hasMoreData = true
 
-    // Core Data context
+    // MARK: - List State
+
+    private var hasPendingChanges = false
+    private var hasCompletedInitialFetch = false
+
+    // MARK: - Empty State
+
+    private let emptyStateView = UIView()
+    private let emptyStateImageView = UIImageView()
+    private let emptyStateTitleLabel = UILabel()
+    private let emptyStateDescriptionLabel = UILabel()
+    private let addContactButton = UIButton(type: .system)
+
+    // MARK: - Core Data Context
+
     private var context: NSManagedObjectContext {
         (UIApplication.shared.delegate as! AppDelegate)
             .persistentContainer
             .viewContext
     }
 
+    // MARK: - View Lifecycle
+
     override func viewDidLoad() {
         super.viewDidLoad()
+
+        setupEmptyState()
+        fetchContacts(isRefreshing: true)
     }
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
 
-        // Refresh list after adding or editing a contact
+        guard hasPendingChanges else { return }
+
+        hasPendingChanges = false
         fetchContacts(isRefreshing: true)
+    }
+
+    // MARK: - ContactFormViewControllerDelegate
+
+    func contactFormDidSave() {
+        hasPendingChanges = true
     }
 
     // MARK: - UITableViewDataSource
@@ -64,7 +92,11 @@ class ViewController: UIViewController, UITableViewDataSource, UITableViewDelega
         cellForRowAt indexPath: IndexPath
     ) -> UITableViewCell {
 
-        let cell = UITableViewCell()
+        let cell = UITableViewCell(
+            style: .default,
+            reuseIdentifier: nil
+        )
+
         let contact = contacts[indexPath.row]
 
         cell.textLabel?.text =
@@ -91,13 +123,36 @@ class ViewController: UIViewController, UITableViewDataSource, UITableViewDelega
         for segue: UIStoryboardSegue,
         sender: Any?
     ) {
-        if segue.identifier == "sgEditContact" {
-            let destinationViewController =
-                segue.destination as! ContactFormViewController
+        if let destinationViewController =
+            segue.destination as? ContactFormViewController {
 
-            destinationViewController.contactId =
-                sender as? NSManagedObjectID
+            destinationViewController.delegate = self
+
+            if segue.identifier == "sgEditContact" {
+                destinationViewController.contactId =
+                    sender as? NSManagedObjectID
+            }
         }
+    }
+
+    // MARK: - Add Contact
+
+    private func showContactForm() {
+
+        let storyboard = UIStoryboard(
+            name: "Main",
+            bundle: nil
+        )
+
+        guard let viewController = storyboard.instantiateViewController(
+            withIdentifier: "ContactFormViewController"
+        ) as? ContactFormViewController else {
+            return
+        }
+
+        viewController.delegate = self
+
+        present(viewController, animated: true)
     }
 
     // MARK: - Delete Contact
@@ -107,34 +162,33 @@ class ViewController: UIViewController, UITableViewDataSource, UITableViewDelega
         commit editingStyle: UITableViewCell.EditingStyle,
         forRowAt indexPath: IndexPath
     ) {
-        if editingStyle == .delete {
+        guard editingStyle == .delete else { return }
 
-            let contactToDelete = contacts[indexPath.row]
+        let contactToDelete = contacts[indexPath.row]
 
-            let alert = UIAlertController(
-                title: "Kişiyi Sil",
-                message: "Bu kişiyi silmek istediğinizden emin misiniz?",
-                preferredStyle: .alert
-            )
+        let alert = UIAlertController(
+            title: "Kişiyi Sil",
+            message: "Bu kişiyi silmek istediğinizden emin misiniz?",
+            preferredStyle: .alert
+        )
 
-            alert.addAction(
-                UIAlertAction(title: "Vazgeç", style: .cancel)
-            )
+        alert.addAction(
+            UIAlertAction(title: "Vazgeç", style: .cancel)
+        )
 
-            alert.addAction(
-                UIAlertAction(title: "Sil", style: .destructive) { _ in
+        alert.addAction(
+            UIAlertAction(title: "Sil", style: .destructive) { _ in
 
-                    self.context.delete(contactToDelete)
+                self.context.delete(contactToDelete)
 
-                    (UIApplication.shared.delegate as! AppDelegate)
-                        .saveContext()
+                (UIApplication.shared.delegate as! AppDelegate)
+                    .saveContext()
 
-                    self.fetchContacts(isRefreshing: true)
-                }
-            )
+                self.fetchContacts(isRefreshing: true)
+            }
+        )
 
-            present(alert, animated: true)
-        }
+        present(alert, animated: true)
     }
 
     // MARK: - Pagination
@@ -145,7 +199,7 @@ class ViewController: UIViewController, UITableViewDataSource, UITableViewDelega
         let scrollViewHeight = scrollView.frame.height
         let offsetY = scrollView.contentOffset.y
 
-        // Load next page when approaching the bottom
+        // Load next page when approaching the bottom.
         if offsetY > contentHeight - scrollViewHeight * 1.5 {
             fetchContacts()
         }
@@ -161,7 +215,17 @@ class ViewController: UIViewController, UITableViewDataSource, UITableViewDelega
             currentPage = 0
             hasMoreData = true
             contacts.removeAll()
+
             contactsTableView.reloadData()
+
+            // Reset scroll position to the top.
+            contactsTableView.setContentOffset(
+                CGPoint(
+                    x: 0,
+                    y: -contactsTableView.adjustedContentInset.top
+                ),
+                animated: false
+            )
         }
 
         guard hasMoreData else { return }
@@ -171,13 +235,13 @@ class ViewController: UIViewController, UITableViewDataSource, UITableViewDelega
         let fetchRequest: NSFetchRequest<Contact> =
             Contact.fetchRequest()
 
-        // Sort contacts alphabetically
+        // Sort contacts alphabetically.
         fetchRequest.sortDescriptors = [
             NSSortDescriptor(key: "firstName", ascending: true),
             NSSortDescriptor(key: "lastName", ascending: true)
         ]
 
-        // Pagination
+        // Pagination.
         fetchRequest.fetchLimit = pageSize
         fetchRequest.fetchOffset = currentPage * pageSize
 
@@ -188,10 +252,14 @@ class ViewController: UIViewController, UITableViewDataSource, UITableViewDelega
 
             currentPage += 1
 
-            // Stop pagination when no more records are available
+            // Stop pagination when no more records are available.
             hasMoreData = fetchedContacts.count == pageSize
 
+            hasCompletedInitialFetch = true
+
             contactsTableView.reloadData()
+
+            updateEmptyState()
 
         } catch {
             print(
@@ -200,6 +268,119 @@ class ViewController: UIViewController, UITableViewDataSource, UITableViewDelega
         }
 
         isLoading = false
+    }
+
+    // MARK: - Empty State
+
+    private func setupEmptyState() {
+
+        // Configure empty state view.
+        emptyStateView.backgroundColor = .clear
+
+        // Configure empty state image.
+        emptyStateImageView.image = UIImage(
+            systemName: "person.crop.rectangle.stack"
+        )
+
+        emptyStateImageView.contentMode = .scaleAspectFit
+        emptyStateImageView.tintColor = .secondaryLabel
+        emptyStateImageView.translatesAutoresizingMaskIntoConstraints = false
+
+        // Configure title.
+        emptyStateTitleLabel.text = "Henüz Kişi Yok"
+
+        emptyStateTitleLabel.font = .systemFont(
+            ofSize: 20,
+            weight: .semibold
+        )
+
+        emptyStateTitleLabel.textAlignment = .center
+
+        // Configure description.
+        emptyStateDescriptionLabel.text =
+            "Kişi listeniz boş. İlk kişinizi ekleyerek başlayın."
+
+        emptyStateDescriptionLabel.font = .systemFont(ofSize: 15)
+        emptyStateDescriptionLabel.textColor = .secondaryLabel
+        emptyStateDescriptionLabel.textAlignment = .center
+        emptyStateDescriptionLabel.numberOfLines = 0
+
+        // Configure button.
+        var configuration = UIButton.Configuration.filled()
+
+        configuration.title = "Kişi Ekle"
+        configuration.image = UIImage(systemName: "plus")
+        configuration.imagePadding = 8
+        configuration.cornerStyle = .medium
+
+        addContactButton.configuration = configuration
+
+        // Handle button action.
+        addContactButton.addAction(
+            UIAction { [weak self] _ in
+                self?.showContactForm()
+            },
+            for: .touchUpInside
+        )
+
+        // Create stack view.
+        let stackView = UIStackView(
+            arrangedSubviews: [
+                emptyStateImageView,
+                emptyStateTitleLabel,
+                emptyStateDescriptionLabel,
+                addContactButton
+            ]
+        )
+
+        stackView.axis = .vertical
+        stackView.alignment = .center
+        stackView.spacing = 16
+        stackView.translatesAutoresizingMaskIntoConstraints = false
+
+        emptyStateView.addSubview(stackView)
+
+        NSLayoutConstraint.activate([
+
+            emptyStateImageView.widthAnchor.constraint(
+                equalToConstant: 80
+            ),
+
+            emptyStateImageView.heightAnchor.constraint(
+                equalToConstant: 80
+            ),
+
+            stackView.centerXAnchor.constraint(
+                equalTo: emptyStateView.centerXAnchor
+            ),
+
+            stackView.centerYAnchor.constraint(
+                equalTo: emptyStateView.centerYAnchor
+            ),
+
+            stackView.leadingAnchor.constraint(
+                greaterThanOrEqualTo: emptyStateView.leadingAnchor,
+                constant: 32
+            ),
+
+            stackView.trailingAnchor.constraint(
+                lessThanOrEqualTo: emptyStateView.trailingAnchor,
+                constant: -32
+            ),
+
+            emptyStateDescriptionLabel.widthAnchor.constraint(
+                lessThanOrEqualToConstant: 280
+            )
+        ])
+
+        updateEmptyState()
+    }
+
+    private func updateEmptyState() {
+        contactsTableView.backgroundView =
+            hasCompletedInitialFetch && contacts.isEmpty
+            ? emptyStateView
+            : nil
     }
 
     // MARK: - Test Data
@@ -218,8 +399,10 @@ class ViewController: UIViewController, UITableViewDataSource, UITableViewDelega
             contact.email = "contact\(index)@example.com"
         }
 
-        (UIApplication.shared.delegate as! AppDelegate).saveContext()
+        (UIApplication.shared.delegate as! AppDelegate)
+            .saveContext()
 
         fetchContacts(isRefreshing: true)
     }
 }
+

@@ -58,7 +58,7 @@
         <!--Contact Form View Controller-->
         <scene sceneID="mLl-7M-W71">
             <objects>
-                <viewController modalPresentationStyle="fullScreen" id="ubp-Sx-yeq" customClass="ContactFormViewController" customModule="ContactManager" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="ContactFormViewController" modalPresentationStyle="fullScreen" id="ubp-Sx-yeq" customClass="ContactFormViewController" customModule="ContactManager" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="rsc-fo-hRN">
                         <rect key="frame" x="0.0" y="0.0" width="440" height="956"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
