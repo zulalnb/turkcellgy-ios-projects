@@ -10,8 +10,35 @@ import UniformTypeIdentifiers
 
 class ViewController: UIViewController, UIDocumentPickerDelegate {
     
+    @IBOutlet private weak var contentTextView: UITextView!
+    
     override func viewDidLoad() {
         super.viewDidLoad()
+        configureContentTextView()
+    }
+    
+    private func configureContentTextView() {
+        contentTextView.textContainerInset = UIEdgeInsets(top: 16, left: 16, bottom: 16, right: 16)
+        contentTextView.textContainer.lineFragmentPadding = 0
+        updateContentText("Henüz okunacak bir içerik yok.")
+    }
+    
+    private func updateContentText(_ text: String) {
+        let paragraphStyle = NSMutableParagraphStyle()
+        paragraphStyle.lineSpacing = 4
+        
+        let attributes: [NSAttributedString.Key: Any] = [
+            .font: UIFont.systemFont(ofSize: 15),
+            .foregroundColor: UIColor(
+                red: 69 / 255,
+                green: 90 / 255,
+                blue: 100 / 255,
+                alpha: 1
+            ),
+            .paragraphStyle: paragraphStyle
+        ]
+        
+        contentTextView.attributedText = NSAttributedString(string: text, attributes: attributes)
     }
     
     // Dosya Oluşturma Yazma Okuma
@@ -39,6 +66,7 @@ class ViewController: UIViewController, UIDocumentPickerDelegate {
                 // Read
                 let textToRead = try String(contentsOf: fileURL, encoding: .utf8)
                 print(textToRead)
+                updateContentText(textToRead)
                 
                 // Delete
                 try FileManager.default.removeItem(at: fileURL)
@@ -65,8 +93,10 @@ class ViewController: UIViewController, UIDocumentPickerDelegate {
     }
     
     func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
+        guard let fileURL = urls.first else { return }
+        
         do {
-            let data = try Data(contentsOf: urls[0])
+            let data = try Data(contentsOf: fileURL)
             
             guard let content = String(data: data, encoding: .utf8) else {
                 print("File content could not be converted to UTF-8.")
@@ -74,6 +104,7 @@ class ViewController: UIViewController, UIDocumentPickerDelegate {
             }
             
             print(content)
+            updateContentText(content)
             
         } catch {
             print("File reading error: \(error.localizedDescription)")
@@ -83,8 +114,5 @@ class ViewController: UIViewController, UIDocumentPickerDelegate {
     func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) {
         print("Vazgeçildi")
     }
-    
-    
-    
 }
 

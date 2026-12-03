@@ -22,13 +22,13 @@
   "files": [
     {
       "kind": "folder",
-      "path": "SwiftyJSONDemo",
+      "path": "PersonJson",
       "target-membership": [
-        "SwiftyJSONDemo",
+        "PersonJson",
       ],
       "membership-exceptions": [
         {
-          "target": "SwiftyJSONDemo",
+          "target": "PersonJson",
           "exclusions": [
             "Info.plist",
           ],
@@ -38,15 +38,15 @@
       "kind": "group",
       "name": "Products",
       "children": [
-        { "path": "<PRODUCTS>/SwiftyJSONDemo.app", "id": "5DDDC50130A33F84000DABE7", "type": "wrapper.application", "index": false },
+        { "path": "<PRODUCTS>/PersonJson.app", "id": "5DDDC50130A33F84000DABE7", "type": "wrapper.application", "index": false },
       ],
     },
   ],
   "targets": [
     {
-      "name": "SwiftyJSONDemo",
+      "name": "PersonJson",
       "id": "5DDDC50030A33F84000DABE7",
-      "product": "Products/SwiftyJSONDemo.app",
+      "product": "Products/PersonJson.app",
       "product-type": "application",
       "build-phases": [
         "compile-sources",
@@ -67,8 +67,8 @@
         "CURRENT_PROJECT_VERSION": "1",
         "DEVELOPMENT_TEAM": "HJR9SZ84L5",
         "GENERATE_INFOPLIST_FILE": "YES",
-        "INFOPLIST_FILE": "SwiftyJSONDemo/Info.plist",
-        "INFOPLIST_KEY_CFBundleDisplayName": "Swifty JSON Demo",
+        "INFOPLIST_FILE": "PersonJson/Info.plist",
+        "INFOPLIST_KEY_CFBundleDisplayName": "Person Json",
         "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents": "YES",
         "INFOPLIST_KEY_UILaunchStoryboardName": "LaunchScreen",
         "INFOPLIST_KEY_UIMainStoryboardFile": "Main",
@@ -80,7 +80,7 @@
           "@executable_path/Frameworks",
         ],
         "MARKETING_VERSION": "1.0",
-        "PRODUCT_BUNDLE_IDENTIFIER": "com.zulalnb.SwiftyJSONDemo",
+        "PRODUCT_BUNDLE_IDENTIFIER": "com.zulalnb.PersonJson",
         "PRODUCT_NAME": "$(TARGET_NAME)",
         "STRING_CATALOG_GENERATE_SYMBOLS": "YES",
         "SUPPORTED_PLATFORMS": "iphoneos iphonesimulator",

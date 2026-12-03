@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="25408" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="BYZ-38-t0r">
-    <device id="retina4_0" orientation="portrait" appearance="light"/>
+    <device id="retina6_9" orientation="portrait" appearance="light"/>
     <dependencies>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25407"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
@@ -13,142 +13,322 @@
             <objects>
                 <viewController id="BYZ-38-t0r" customClass="ViewController" customModule="NetworkingBasics" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="8bC-Xf-vdC">
-                        <rect key="frame" x="0.0" y="0.0" width="320" height="568"/>
+                        <rect key="frame" x="0.0" y="0.0" width="440" height="956"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="24" translatesAutoresizingMaskIntoConstraints="NO" id="0KB-w2-nAk">
-                                <rect key="frame" x="96" y="97.5" width="128.5" height="393"/>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" translatesAutoresizingMaskIntoConstraints="NO" id="sVw-01-scr">
+                                <rect key="frame" x="0.0" y="62" width="440" height="894"/>
                                 <subviews>
-                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="ob2-Au-3pp">
-                                        <rect key="frame" x="0.0" y="0.0" width="128.5" height="184.5"/>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="cnt-01-vw0">
+                                        <rect key="frame" x="0.0" y="0.0" width="440" height="971.66666666666663"/>
                                         <subviews>
-                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="URLSession" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="2wx-NY-dub">
-                                                <rect key="frame" x="0.0" y="0.0" width="128.5" height="20.5"/>
-                                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Networking Basics" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tTl-01-scr">
+                                                <rect key="frame" x="20" y="20" width="400" height="28.666666666666671"/>
+                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="24"/>
                                                 <nil key="textColor"/>
                                                 <nil key="highlightedColor"/>
                                             </label>
-                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="fillEqually" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="4mG-48-6Qf">
-                                                <rect key="frame" x="0.0" y="32.5" width="128.5" height="152"/>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="0KB-w2-nAk">
+                                                <rect key="frame" x="20" y="68.666666666666629" width="400" height="883"/>
                                                 <subviews>
-                                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="bAc-cH-uEo">
-                                                        <rect key="frame" x="0.0" y="0.0" width="128.5" height="32"/>
-                                                        <color key="tintColor" systemColor="systemBlueColor"/>
-                                                        <state key="normal" title="Button"/>
-                                                        <buttonConfiguration key="configuration" style="filled" title="Listele (GET)">
-                                                            <fontDescription key="titleFontDescription" type="system" pointSize="15"/>
-                                                        </buttonConfiguration>
-                                                        <connections>
-                                                            <action selector="fetchWithURLSessionButtonTapped:" destination="BYZ-38-t0r" eventType="touchUpInside" id="U6g-W2-QaG"/>
-                                                        </connections>
-                                                    </button>
-                                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="JfV-Dx-mBI">
-                                                        <rect key="frame" x="0.0" y="40" width="128.5" height="32"/>
-                                                        <color key="tintColor" systemColor="systemGreenColor"/>
-                                                        <state key="normal" title="Button"/>
-                                                        <buttonConfiguration key="configuration" style="filled" title="Oluştur (POST)">
-                                                            <fontDescription key="titleFontDescription" type="system" pointSize="15"/>
-                                                        </buttonConfiguration>
-                                                        <connections>
-                                                            <action selector="createWithURLSessionButtonTapped:" destination="BYZ-38-t0r" eventType="touchUpInside" id="Lk8-t6-QIL"/>
-                                                        </connections>
-                                                    </button>
-                                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="sm3-6L-EN9">
-                                                        <rect key="frame" x="0.0" y="80" width="128.5" height="32"/>
-                                                        <color key="tintColor" systemColor="systemOrangeColor"/>
-                                                        <state key="normal" title="Button"/>
-                                                        <buttonConfiguration key="configuration" style="filled" title="Güncelle (PUT)">
-                                                            <fontDescription key="titleFontDescription" type="system" pointSize="15"/>
-                                                        </buttonConfiguration>
-                                                        <connections>
-                                                            <action selector="updateWithURLSessionButtonTapped:" destination="BYZ-38-t0r" eventType="touchUpInside" id="aTx-VW-Xj2"/>
-                                                        </connections>
-                                                    </button>
-                                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="gu6-YE-8aV">
-                                                        <rect key="frame" x="0.0" y="120" width="128.5" height="32"/>
-                                                        <color key="tintColor" systemColor="systemRedColor"/>
-                                                        <state key="normal" title="Button"/>
-                                                        <buttonConfiguration key="configuration" style="filled" title="Sil (DELETE)">
-                                                            <fontDescription key="titleFontDescription" type="system" pointSize="15"/>
-                                                        </buttonConfiguration>
-                                                        <connections>
-                                                            <action selector="deleteWithURLSessionButtonTapped:" destination="BYZ-38-t0r" eventType="touchUpInside" id="6hu-iN-8SZ"/>
-                                                        </connections>
-                                                    </button>
+                                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="cRd-01-us0">
+                                                        <rect key="frame" x="0.0" y="0.0" width="400" height="250"/>
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="URLSession" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="2wx-NY-dub">
+                                                                <rect key="frame" x="16" y="16" width="368" height="24"/>
+                                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="20"/>
+                                                                <nil key="textColor"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="URLSession ile HTTP istekleri" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="sUb-01-us0">
+                                                                <rect key="frame" x="16" y="44" width="368" height="18"/>
+                                                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="fillEqually" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="4mG-48-6Qf">
+                                                                <rect key="frame" x="16" y="76" width="368" height="158"/>
+                                                                <subviews>
+                                                                    <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="rW1-01-us0">
+                                                                        <rect key="frame" x="0.0" y="0.0" width="368" height="46"/>
+                                                                        <subviews>
+                                                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="bAc-cH-uEo">
+                                                                                <rect key="frame" x="0.0" y="0.0" width="178" height="46"/>
+                                                                                <color key="tintColor" systemColor="systemBlueColor"/>
+                                                                                <state key="normal" title="Button"/>
+                                                                                <buttonConfiguration key="configuration" style="filled" title="GET OBJECT">
+                                                                                    <fontDescription key="titleFontDescription" type="system" weight="medium" pointSize="15"/>
+                                                                                </buttonConfiguration>
+                                                                                <connections>
+                                                                                    <action selector="fetchObjectWithURLSessionButtonTapped:" destination="BYZ-38-t0r" eventType="touchUpInside" id="U6g-W2-QaG"/>
+                                                                                </connections>
+                                                                            </button>
+                                                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="gAr-01-us0">
+                                                                                <rect key="frame" x="190" y="0.0" width="178" height="46"/>
+                                                                                <color key="tintColor" systemColor="systemCyanColor"/>
+                                                                                <state key="normal" title="Button"/>
+                                                                                <buttonConfiguration key="configuration" style="filled" title="GET ARRAY">
+                                                                                    <fontDescription key="titleFontDescription" type="system" weight="medium" pointSize="15"/>
+                                                                                </buttonConfiguration>
+                                                                                <connections>
+                                                                                    <action selector="fetchArrayWithURLSessionButtonTapped:" destination="BYZ-38-t0r" eventType="touchUpInside" id="aCt-01-usA"/>
+                                                                                </connections>
+                                                                            </button>
+                                                                        </subviews>
+                                                                        <constraints>
+                                                                            <constraint firstAttribute="height" constant="46" id="hGt-01-us0"/>
+                                                                        </constraints>
+                                                                    </stackView>
+                                                                    <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="rW2-01-us0">
+                                                                        <rect key="frame" x="0.0" y="56.000000000000028" width="368" height="46"/>
+                                                                        <subviews>
+                                                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="JfV-Dx-mBI">
+                                                                                <rect key="frame" x="0.0" y="0.0" width="178" height="46"/>
+                                                                                <color key="tintColor" systemColor="systemGreenColor"/>
+                                                                                <state key="normal" title="Button"/>
+                                                                                <buttonConfiguration key="configuration" style="filled" title="POST">
+                                                                                    <fontDescription key="titleFontDescription" type="system" weight="medium" pointSize="15"/>
+                                                                                </buttonConfiguration>
+                                                                                <connections>
+                                                                                    <action selector="createWithURLSessionButtonTapped:" destination="BYZ-38-t0r" eventType="touchUpInside" id="Lk8-t6-QIL"/>
+                                                                                </connections>
+                                                                            </button>
+                                                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="sm3-6L-EN9">
+                                                                                <rect key="frame" x="190" y="0.0" width="178" height="46"/>
+                                                                                <color key="tintColor" systemColor="systemOrangeColor"/>
+                                                                                <state key="normal" title="Button"/>
+                                                                                <buttonConfiguration key="configuration" style="filled" title="PUT">
+                                                                                    <fontDescription key="titleFontDescription" type="system" weight="medium" pointSize="15"/>
+                                                                                </buttonConfiguration>
+                                                                                <connections>
+                                                                                    <action selector="updateWithURLSessionButtonTapped:" destination="BYZ-38-t0r" eventType="touchUpInside" id="aTx-VW-Xj2"/>
+                                                                                </connections>
+                                                                            </button>
+                                                                        </subviews>
+                                                                    </stackView>
+                                                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="gu6-YE-8aV">
+                                                                        <rect key="frame" x="0.0" y="112.00000000000003" width="368" height="46"/>
+                                                                        <color key="tintColor" systemColor="systemRedColor"/>
+                                                                        <state key="normal" title="Button"/>
+                                                                        <buttonConfiguration key="configuration" style="filled" title="DELETE">
+                                                                            <fontDescription key="titleFontDescription" type="system" weight="medium" pointSize="15"/>
+                                                                        </buttonConfiguration>
+                                                                        <connections>
+                                                                            <action selector="deleteWithURLSessionButtonTapped:" destination="BYZ-38-t0r" eventType="touchUpInside" id="6hu-iN-8SZ"/>
+                                                                        </connections>
+                                                                    </button>
+                                                                </subviews>
+                                                            </stackView>
+                                                        </subviews>
+                                                        <color key="backgroundColor" systemColor="secondarySystemBackgroundColor"/>
+                                                        <constraints>
+                                                            <constraint firstItem="2wx-NY-dub" firstAttribute="leading" secondItem="cRd-01-us0" secondAttribute="leading" constant="16" id="cNs-05-led"/>
+                                                            <constraint firstItem="2wx-NY-dub" firstAttribute="top" secondItem="cRd-01-us0" secondAttribute="top" constant="16" id="cNs-05-top"/>
+                                                            <constraint firstAttribute="trailing" secondItem="2wx-NY-dub" secondAttribute="trailing" constant="16" id="cNs-05-trl"/>
+                                                            <constraint firstItem="sUb-01-us0" firstAttribute="leading" secondItem="cRd-01-us0" secondAttribute="leading" constant="16" id="cNs-06-led"/>
+                                                            <constraint firstItem="sUb-01-us0" firstAttribute="top" secondItem="2wx-NY-dub" secondAttribute="bottom" constant="4" id="cNs-06-top"/>
+                                                            <constraint firstAttribute="trailing" secondItem="sUb-01-us0" secondAttribute="trailing" constant="16" id="cNs-06-trl"/>
+                                                            <constraint firstAttribute="bottom" secondItem="4mG-48-6Qf" secondAttribute="bottom" constant="16" id="cNs-07-btm"/>
+                                                            <constraint firstItem="4mG-48-6Qf" firstAttribute="leading" secondItem="cRd-01-us0" secondAttribute="leading" constant="16" id="cNs-07-led"/>
+                                                            <constraint firstItem="4mG-48-6Qf" firstAttribute="top" secondItem="sUb-01-us0" secondAttribute="bottom" constant="14" id="cNs-07-top"/>
+                                                            <constraint firstAttribute="trailing" secondItem="4mG-48-6Qf" secondAttribute="trailing" constant="16" id="cNs-07-trl"/>
+                                                        </constraints>
+                                                    </view>
+                                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="cRd-02-af0">
+                                                        <rect key="frame" x="0.0" y="266" width="400" height="250"/>
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Alamofire" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="MF8-yc-tdr">
+                                                                <rect key="frame" x="16" y="16" width="368" height="24"/>
+                                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="20"/>
+                                                                <nil key="textColor"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Alamofire ile HTTP istekleri" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="sUb-02-af0">
+                                                                <rect key="frame" x="16" y="44" width="368" height="18"/>
+                                                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="fillEqually" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="eeh-C1-3at">
+                                                                <rect key="frame" x="16" y="76" width="368" height="158"/>
+                                                                <subviews>
+                                                                    <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="rW1-02-af0">
+                                                                        <rect key="frame" x="0.0" y="0.0" width="368" height="46"/>
+                                                                        <subviews>
+                                                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ljm-Vo-Cfx">
+                                                                                <rect key="frame" x="0.0" y="0.0" width="178" height="46"/>
+                                                                                <color key="tintColor" systemColor="systemBlueColor"/>
+                                                                                <state key="normal" title="Button"/>
+                                                                                <buttonConfiguration key="configuration" style="filled" title="GET OBJECT">
+                                                                                    <fontDescription key="titleFontDescription" type="system" weight="medium" pointSize="15"/>
+                                                                                </buttonConfiguration>
+                                                                                <connections>
+                                                                                    <action selector="fetchObjectWithAlamofireButtonTapped:" destination="BYZ-38-t0r" eventType="touchUpInside" id="4mS-wh-DaV"/>
+                                                                                </connections>
+                                                                            </button>
+                                                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="gAr-02-af0">
+                                                                                <rect key="frame" x="190" y="0.0" width="178" height="46"/>
+                                                                                <color key="tintColor" systemColor="systemCyanColor"/>
+                                                                                <state key="normal" title="Button"/>
+                                                                                <buttonConfiguration key="configuration" style="filled" title="GET ARRAY">
+                                                                                    <fontDescription key="titleFontDescription" type="system" weight="medium" pointSize="15"/>
+                                                                                </buttonConfiguration>
+                                                                                <connections>
+                                                                                    <action selector="fetchArrayWithAlamofireButtonTapped:" destination="BYZ-38-t0r" eventType="touchUpInside" id="aCt-02-afA"/>
+                                                                                </connections>
+                                                                            </button>
+                                                                        </subviews>
+                                                                        <constraints>
+                                                                            <constraint firstAttribute="height" constant="46" id="hGt-02-af0"/>
+                                                                        </constraints>
+                                                                    </stackView>
+                                                                    <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="rW2-02-af0">
+                                                                        <rect key="frame" x="0.0" y="55.999999999999943" width="368" height="46"/>
+                                                                        <subviews>
+                                                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="beg-Eb-FZr">
+                                                                                <rect key="frame" x="0.0" y="0.0" width="178" height="46"/>
+                                                                                <color key="tintColor" systemColor="systemGreenColor"/>
+                                                                                <state key="normal" title="Button"/>
+                                                                                <buttonConfiguration key="configuration" style="filled" title="POST">
+                                                                                    <fontDescription key="titleFontDescription" type="system" weight="medium" pointSize="15"/>
+                                                                                </buttonConfiguration>
+                                                                                <connections>
+                                                                                    <action selector="createWithAlamofireButtonTapped:" destination="BYZ-38-t0r" eventType="touchUpInside" id="Z6K-Di-JCf"/>
+                                                                                </connections>
+                                                                            </button>
+                                                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="icb-gU-Lzy">
+                                                                                <rect key="frame" x="190" y="0.0" width="178" height="46"/>
+                                                                                <color key="tintColor" systemColor="systemOrangeColor"/>
+                                                                                <state key="normal" title="Button"/>
+                                                                                <buttonConfiguration key="configuration" style="filled" title="PUT">
+                                                                                    <fontDescription key="titleFontDescription" type="system" weight="medium" pointSize="15"/>
+                                                                                </buttonConfiguration>
+                                                                                <connections>
+                                                                                    <action selector="updateWithAlamofireButtonTapped:" destination="BYZ-38-t0r" eventType="touchUpInside" id="pf6-Am-d9A"/>
+                                                                                </connections>
+                                                                            </button>
+                                                                        </subviews>
+                                                                    </stackView>
+                                                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="cDO-iS-ayi">
+                                                                        <rect key="frame" x="0.0" y="111.99999999999994" width="368" height="46"/>
+                                                                        <color key="tintColor" systemColor="systemRedColor"/>
+                                                                        <state key="normal" title="Button"/>
+                                                                        <buttonConfiguration key="configuration" style="filled" title="DELETE">
+                                                                            <fontDescription key="titleFontDescription" type="system" weight="medium" pointSize="15"/>
+                                                                        </buttonConfiguration>
+                                                                        <connections>
+                                                                            <action selector="deleteWithAlamofireButtonTapped:" destination="BYZ-38-t0r" eventType="touchUpInside" id="TGT-MA-qlh"/>
+                                                                        </connections>
+                                                                    </button>
+                                                                </subviews>
+                                                            </stackView>
+                                                        </subviews>
+                                                        <color key="backgroundColor" systemColor="secondarySystemBackgroundColor"/>
+                                                        <constraints>
+                                                            <constraint firstItem="MF8-yc-tdr" firstAttribute="leading" secondItem="cRd-02-af0" secondAttribute="leading" constant="16" id="cNs-08-led"/>
+                                                            <constraint firstItem="MF8-yc-tdr" firstAttribute="top" secondItem="cRd-02-af0" secondAttribute="top" constant="16" id="cNs-08-top"/>
+                                                            <constraint firstAttribute="trailing" secondItem="MF8-yc-tdr" secondAttribute="trailing" constant="16" id="cNs-08-trl"/>
+                                                            <constraint firstItem="sUb-02-af0" firstAttribute="leading" secondItem="cRd-02-af0" secondAttribute="leading" constant="16" id="cNs-09-led"/>
+                                                            <constraint firstItem="sUb-02-af0" firstAttribute="top" secondItem="MF8-yc-tdr" secondAttribute="bottom" constant="4" id="cNs-09-top"/>
+                                                            <constraint firstAttribute="trailing" secondItem="sUb-02-af0" secondAttribute="trailing" constant="16" id="cNs-09-trl"/>
+                                                            <constraint firstAttribute="bottom" secondItem="eeh-C1-3at" secondAttribute="bottom" constant="16" id="cNs-10-btm"/>
+                                                            <constraint firstItem="eeh-C1-3at" firstAttribute="leading" secondItem="cRd-02-af0" secondAttribute="leading" constant="16" id="cNs-10-led"/>
+                                                            <constraint firstItem="eeh-C1-3at" firstAttribute="top" secondItem="sUb-02-af0" secondAttribute="bottom" constant="14" id="cNs-10-top"/>
+                                                            <constraint firstAttribute="trailing" secondItem="eeh-C1-3at" secondAttribute="trailing" constant="16" id="cNs-10-trl"/>
+                                                        </constraints>
+                                                    </view>
+                                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="cRd-03-out">
+                                                        <rect key="frame" x="0.0" y="532" width="400" height="351"/>
+                                                        <subviews>
+                                                            <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="hSt-03-out">
+                                                                <rect key="frame" x="16" y="16" width="368" height="236"/>
+                                                                <subviews>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Canlı Çıktı" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tTl-03-out">
+                                                                        <rect key="frame" x="0.0" y="106" width="340" height="24"/>
+                                                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="20"/>
+                                                                        <nil key="textColor"/>
+                                                                        <nil key="highlightedColor"/>
+                                                                    </label>
+                                                                    <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" style="medium" translatesAutoresizingMaskIntoConstraints="NO" id="aId-03-out">
+                                                                        <rect key="frame" x="348" y="108" width="20" height="20"/>
+                                                                    </activityIndicatorView>
+                                                                </subviews>
+                                                            </stackView>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Henüz istek yapılmadı" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="sLb-03-out">
+                                                                <rect key="frame" x="16" y="258" width="368" height="17"/>
+                                                                <fontDescription key="fontDescription" type="system" weight="medium" pointSize="14"/>
+                                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                <nil key="highlightedColor"/>
+                                                            </label>
+                                                            <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" scrollEnabled="NO" editable="NO" text="Bir butona dokunarak istek gönderin." textAlignment="natural" translatesAutoresizingMaskIntoConstraints="NO" id="tVw-03-out">
+                                                                <rect key="frame" x="16" y="287" width="368" height="48"/>
+                                                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                                                <constraints>
+                                                                    <constraint firstAttribute="height" constant="48" id="hGt-03-out"/>
+                                                                </constraints>
+                                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                                <fontDescription key="fontDescription" name="Menlo-Regular" family="Menlo" pointSize="13"/>
+                                                                <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                                                            </textView>
+                                                        </subviews>
+                                                        <color key="backgroundColor" systemColor="secondarySystemBackgroundColor"/>
+                                                        <constraints>
+                                                            <constraint firstItem="hSt-03-out" firstAttribute="leading" secondItem="cRd-03-out" secondAttribute="leading" constant="16" id="cNs-11-led"/>
+                                                            <constraint firstItem="hSt-03-out" firstAttribute="top" secondItem="cRd-03-out" secondAttribute="top" constant="16" id="cNs-11-top"/>
+                                                            <constraint firstAttribute="trailing" secondItem="hSt-03-out" secondAttribute="trailing" constant="16" id="cNs-11-trl"/>
+                                                            <constraint firstItem="sLb-03-out" firstAttribute="leading" secondItem="cRd-03-out" secondAttribute="leading" constant="16" id="cNs-12-led"/>
+                                                            <constraint firstItem="sLb-03-out" firstAttribute="top" secondItem="hSt-03-out" secondAttribute="bottom" constant="6" id="cNs-12-top"/>
+                                                            <constraint firstAttribute="trailing" secondItem="sLb-03-out" secondAttribute="trailing" constant="16" id="cNs-12-trl"/>
+                                                            <constraint firstAttribute="bottom" secondItem="tVw-03-out" secondAttribute="bottom" constant="16" id="cNs-13-btm"/>
+                                                            <constraint firstItem="tVw-03-out" firstAttribute="leading" secondItem="cRd-03-out" secondAttribute="leading" constant="16" id="cNs-13-led"/>
+                                                            <constraint firstItem="tVw-03-out" firstAttribute="top" secondItem="sLb-03-out" secondAttribute="bottom" constant="12" id="cNs-13-top"/>
+                                                            <constraint firstAttribute="trailing" secondItem="tVw-03-out" secondAttribute="trailing" constant="16" id="cNs-13-trl"/>
+                                                        </constraints>
+                                                    </view>
                                                 </subviews>
                                             </stackView>
                                         </subviews>
-                                    </stackView>
-                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="qaA-pH-iKF">
-                                        <rect key="frame" x="0.0" y="208.5" width="128.5" height="184.5"/>
-                                        <subviews>
-                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Alamofire" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="MF8-yc-tdr">
-                                                <rect key="frame" x="0.0" y="0.0" width="128.5" height="20.5"/>
-                                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                                <nil key="textColor"/>
-                                                <nil key="highlightedColor"/>
-                                            </label>
-                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="fillEqually" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="eeh-C1-3at">
-                                                <rect key="frame" x="0.0" y="32.5" width="128.5" height="152"/>
-                                                <subviews>
-                                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ljm-Vo-Cfx">
-                                                        <rect key="frame" x="0.0" y="0.0" width="128.5" height="32"/>
-                                                        <color key="tintColor" systemColor="systemBlueColor"/>
-                                                        <state key="normal" title="Button"/>
-                                                        <buttonConfiguration key="configuration" style="filled" title="Listele (GET)">
-                                                            <fontDescription key="titleFontDescription" type="system" pointSize="15"/>
-                                                        </buttonConfiguration>
-                                                        <connections>
-                                                            <action selector="fetchWithAlamofireButtonTapped:" destination="BYZ-38-t0r" eventType="touchUpInside" id="4mS-wh-DaV"/>
-                                                        </connections>
-                                                    </button>
-                                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="beg-Eb-FZr">
-                                                        <rect key="frame" x="0.0" y="40" width="128.5" height="32"/>
-                                                        <color key="tintColor" systemColor="systemGreenColor"/>
-                                                        <state key="normal" title="Button"/>
-                                                        <buttonConfiguration key="configuration" style="filled" title="Oluştur (POST)">
-                                                            <fontDescription key="titleFontDescription" type="system" pointSize="15"/>
-                                                        </buttonConfiguration>
-                                                        <connections>
-                                                            <action selector="createWithAlamofireButtonTapped:" destination="BYZ-38-t0r" eventType="touchUpInside" id="Z6K-Di-JCf"/>
-                                                        </connections>
-                                                    </button>
-                                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="icb-gU-Lzy">
-                                                        <rect key="frame" x="0.0" y="80" width="128.5" height="32"/>
-                                                        <color key="tintColor" systemColor="systemOrangeColor"/>
-                                                        <state key="normal" title="Button"/>
-                                                        <buttonConfiguration key="configuration" style="filled" title="Güncelle (PUT)">
-                                                            <fontDescription key="titleFontDescription" type="system" pointSize="15"/>
-                                                        </buttonConfiguration>
-                                                        <connections>
-                                                            <action selector="updateWithAlamofireButtonTapped:" destination="BYZ-38-t0r" eventType="touchUpInside" id="pf6-Am-d9A"/>
-                                                        </connections>
-                                                    </button>
-                                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="cDO-iS-ayi">
-                                                        <rect key="frame" x="0.0" y="120" width="128.5" height="32"/>
-                                                        <color key="tintColor" systemColor="systemRedColor"/>
-                                                        <state key="normal" title="Button"/>
-                                                        <buttonConfiguration key="configuration" style="filled" title="Sil (DELETE)">
-                                                            <fontDescription key="titleFontDescription" type="system" pointSize="15"/>
-                                                        </buttonConfiguration>
-                                                        <connections>
-                                                            <action selector="deleteWithAlamofireButtonTapped:" destination="BYZ-38-t0r" eventType="touchUpInside" id="TGT-MA-qlh"/>
-                                                        </connections>
-                                                    </button>
-                                                </subviews>
-                                            </stackView>
-                                        </subviews>
-                                    </stackView>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <constraints>
+                                            <constraint firstItem="tTl-01-scr" firstAttribute="leading" secondItem="cnt-01-vw0" secondAttribute="leading" constant="20" id="cNs-03-led"/>
+                                            <constraint firstItem="tTl-01-scr" firstAttribute="top" secondItem="cnt-01-vw0" secondAttribute="top" constant="20" id="cNs-03-top"/>
+                                            <constraint firstAttribute="trailing" secondItem="tTl-01-scr" secondAttribute="trailing" constant="20" id="cNs-03-trl"/>
+                                            <constraint firstAttribute="bottom" secondItem="0KB-w2-nAk" secondAttribute="bottom" constant="20" id="cNs-04-btm"/>
+                                            <constraint firstItem="0KB-w2-nAk" firstAttribute="leading" secondItem="cnt-01-vw0" secondAttribute="leading" constant="20" id="cNs-04-led"/>
+                                            <constraint firstItem="0KB-w2-nAk" firstAttribute="top" secondItem="tTl-01-scr" secondAttribute="bottom" constant="20" id="cNs-04-top"/>
+                                            <constraint firstAttribute="trailing" secondItem="0KB-w2-nAk" secondAttribute="trailing" constant="20" id="cNs-04-trl"/>
+                                        </constraints>
+                                    </view>
                                 </subviews>
-                            </stackView>
+                                <constraints>
+                                    <constraint firstItem="cnt-01-vw0" firstAttribute="bottom" secondItem="cLg-01-gde" secondAttribute="bottom" id="cNs-02-btm"/>
+                                    <constraint firstItem="cnt-01-vw0" firstAttribute="leading" secondItem="cLg-01-gde" secondAttribute="leading" id="cNs-02-led"/>
+                                    <constraint firstItem="cnt-01-vw0" firstAttribute="top" secondItem="cLg-01-gde" secondAttribute="top" id="cNs-02-top"/>
+                                    <constraint firstItem="cnt-01-vw0" firstAttribute="trailing" secondItem="cLg-01-gde" secondAttribute="trailing" id="cNs-02-trl"/>
+                                    <constraint firstItem="cnt-01-vw0" firstAttribute="width" secondItem="fLg-01-gde" secondAttribute="width" id="cNs-02-wdt"/>
+                                </constraints>
+                                <viewLayoutGuide key="contentLayoutGuide" id="cLg-01-gde"/>
+                                <viewLayoutGuide key="frameLayoutGuide" id="fLg-01-gde"/>
+                            </scrollView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
-                            <constraint firstItem="0KB-w2-nAk" firstAttribute="centerY" secondItem="6Tk-OE-BBY" secondAttribute="centerY" id="QGK-F5-au0"/>
-                            <constraint firstItem="0KB-w2-nAk" firstAttribute="centerX" secondItem="6Tk-OE-BBY" secondAttribute="centerX" id="na1-hc-JZJ"/>
+                            <constraint firstAttribute="bottom" secondItem="sVw-01-scr" secondAttribute="bottom" id="cNs-01-btm"/>
+                            <constraint firstItem="sVw-01-scr" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" id="cNs-01-led"/>
+                            <constraint firstItem="sVw-01-scr" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" id="cNs-01-top"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="sVw-01-scr" secondAttribute="trailing" id="cNs-01-trl"/>
                         </constraints>
                     </view>
+                    <connections>
+                        <outlet property="alamofireCardView" destination="cRd-02-af0" id="oLt-02-af0"/>
+                        <outlet property="outputCardView" destination="cRd-03-out" id="oLt-03-out"/>
+                        <outlet property="outputLoadingIndicator" destination="aId-03-out" id="oLt-04-ind"/>
+                        <outlet property="outputStatusLabel" destination="sLb-03-out" id="oLt-05-sts"/>
+                        <outlet property="outputTextView" destination="tVw-03-out" id="oLt-06-txt"/>
+                        <outlet property="outputTextViewHeightConstraint" destination="hGt-03-out" id="oLt-07-hgt"/>
+                        <outlet property="urlSessionCardView" destination="cRd-01-us0" id="oLt-01-us0"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
             </objects>
@@ -156,11 +336,20 @@
         </scene>
     </scenes>
     <resources>
+        <systemColor name="secondaryLabelColor">
+            <color red="0.23529411759999999" green="0.23529411759999999" blue="0.26274509800000001" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="secondarySystemBackgroundColor">
+            <color red="0.94901960780000005" green="0.94901960780000005" blue="0.96862745100000003" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
         <systemColor name="systemBlueColor">
             <color red="0.0" green="0.53333333329999999" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemCyanColor">
+            <color red="0.0" green="0.75294117650000003" blue="0.90980392160000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
         <systemColor name="systemGreenColor">
             <color red="0.20392156859999999" green="0.78039215689999997" blue="0.34901960780000002" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>

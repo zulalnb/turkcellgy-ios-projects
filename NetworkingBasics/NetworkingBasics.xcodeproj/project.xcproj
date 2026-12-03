@@ -17,6 +17,12 @@
       "version": {
         "up-to-next-major-version": "5.12.2",
       },
+    }, {
+      "kind": "remote",
+      "repository": "https://github.com/swiftyjson/swiftyjson",
+      "version": {
+        "up-to-next-major-version": "5.0.2",
+      },
     },
   ],
   "files": [
@@ -57,6 +63,10 @@
         {
           "package": "alamofire",
           "product-name": "Alamofire",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "swiftyjson",
+          "product-name": "SwiftyJSON",
           "build-phase": { "build-phase": "frameworks" },
         },
       ],

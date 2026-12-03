@@ -198,7 +198,7 @@ Uygulama projelerinin yanı sıra iOS geliştirme sürecinde kullanılan temel k
       <td colspan="2"><strong>Çalışma Alanı</strong></td>
     </tr>
     <tr>
-      <td><a href="SwiftyJSONDemo/">Swifty JSON Demo</a></td>
+      <td><a href="PersonJson/">Person Json</a></td>
       <td>CocoaPods Lab</td>
     </tr>
     <tr>
