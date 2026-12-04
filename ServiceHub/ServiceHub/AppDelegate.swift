@@ -7,11 +7,13 @@
 
 import UIKit
 import FirebaseCore
+import FirebaseAuth
+import FirebaseDatabase
 
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
 
-
+    private var authStateListener: AuthStateDidChangeListenerHandle?
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         // Use Firebase library to configure APIs
@@ -34,6 +36,35 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         // Use this method to release any resources that were specific to the discarded scenes, as they will not return.
     }
 
+    // MARK: - Authentication State
+
+        private func observeAuthState() {
+            authStateListener = Auth.auth().addStateDidChangeListener {
+                [weak self] _, user in
+
+                guard let self, let user else { return }
+
+                self.checkUserProfile(user: user)
+            }
+        }
+
+        // MARK: - User Profile
+
+        private func checkUserProfile(user: FirebaseAuth.User) {
+            let userRef = Database.database()
+                .reference()
+                .child("users")
+                .child(user.uid)
+
+            userRef.observeSingleEvent(of: .value) { snapshot in
+
+                if !snapshot.exists() {
+                    print("Eksik kullanıcı profili tespit edildi: \(user.uid)")
+                } else {
+                    print("Kullanıcı profili mevcut.")
+                }
+            }
+        }
 
 }
 

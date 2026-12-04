@@ -17,7 +17,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="100" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="940-UG-vW6">
-                                <rect key="frame" x="0.0" y="62" width="440" height="860"/>
+                                <rect key="frame" x="0.0" y="62" width="440" height="894"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <connections>
                                     <outlet property="dataSource" destination="BYZ-38-t0r" id="900-it-nSI"/>
@@ -41,7 +41,7 @@
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="940-UG-vW6" secondAttribute="trailing" id="UIC-Aj-DrM"/>
                             <constraint firstItem="wZt-Eb-vVS" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" constant="10" id="UZw-gO-zcv"/>
                             <constraint firstItem="940-UG-vW6" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" id="X5J-HH-MgU"/>
-                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="bottom" secondItem="940-UG-vW6" secondAttribute="bottom" id="cUy-zz-kb6"/>
+                            <constraint firstAttribute="bottom" secondItem="940-UG-vW6" secondAttribute="bottom" id="cUy-zz-kb6"/>
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="wZt-Eb-vVS" secondAttribute="trailing" constant="16" id="hY2-Hr-rKO"/>
                             <constraint firstItem="940-UG-vW6" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" id="sMc-GP-gfe"/>
                         </constraints>
@@ -65,38 +65,48 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Ad" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="x5M-zT-xRa">
-                                <rect key="frame" x="16" y="112" width="408" height="34"/>
+                                <rect key="frame" x="16" y="144" width="408" height="34"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="14"/>
-                                <textInputTraits key="textInputTraits"/>
+                                <textInputTraits key="textInputTraits" autocapitalizationType="words"/>
                             </textField>
                             <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Soyad" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="9MH-1j-e5C">
-                                <rect key="frame" x="16" y="178" width="408" height="34"/>
+                                <rect key="frame" x="16" y="210" width="408" height="34"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="14"/>
-                                <textInputTraits key="textInputTraits"/>
+                                <textInputTraits key="textInputTraits" autocapitalizationType="words"/>
                             </textField>
                             <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Hizmet Konusu" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="JJ3-Pu-Cya">
-                                <rect key="frame" x="16" y="244" width="408" height="34"/>
+                                <rect key="frame" x="16" y="276" width="408" height="34"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="14"/>
-                                <textInputTraits key="textInputTraits"/>
+                                <textInputTraits key="textInputTraits" autocapitalizationType="words"/>
                             </textField>
                             <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="E-posta" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="UHx-lq-mQa">
-                                <rect key="frame" x="16" y="310" width="408" height="34"/>
+                                <rect key="frame" x="16" y="342" width="408" height="34"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="14"/>
-                                <textInputTraits key="textInputTraits"/>
+                                <textInputTraits key="textInputTraits" keyboardType="emailAddress"/>
                             </textField>
                             <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Şifre" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="3li-D5-p2S">
-                                <rect key="frame" x="16" y="376" width="408" height="34"/>
+                                <rect key="frame" x="16" y="408" width="408" height="34"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="14"/>
-                                <textInputTraits key="textInputTraits"/>
+                                <textInputTraits key="textInputTraits" secureTextEntry="YES"/>
                             </textField>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="4ng-yL-lMm">
-                                <rect key="frame" x="16" y="458" width="408" height="32"/>
+                                <rect key="frame" x="16" y="490" width="408" height="32"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain" title="Kaydet">
                                     <fontDescription key="titleFontDescription" type="system" pointSize="15"/>
                                 </buttonConfiguration>
                                 <connections>
                                     <action selector="saveButtonTapped:" destination="htg-34-vjD" eventType="touchUpInside" id="5m9-8S-2KD"/>
+                                </connections>
+                            </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Oaj-Zw-aRX">
+                                <rect key="frame" x="16" y="62" width="75" height="32"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="plain" title="Vazgeç">
+                                    <fontDescription key="titleFontDescription" type="system" pointSize="15"/>
+                                </buttonConfiguration>
+                                <connections>
+                                    <action selector="backButtonTapped:" destination="htg-34-vjD" eventType="touchUpInside" id="nrY-mz-ndh"/>
                                 </connections>
                             </button>
                         </subviews>
@@ -117,10 +127,12 @@
                             <constraint firstItem="9MH-1j-e5C" firstAttribute="trailing" secondItem="x5M-zT-xRa" secondAttribute="trailing" id="g8k-in-tZg"/>
                             <constraint firstItem="JJ3-Pu-Cya" firstAttribute="top" secondItem="9MH-1j-e5C" secondAttribute="bottom" constant="32" id="inA-Dz-vKx"/>
                             <constraint firstItem="x5M-zT-xRa" firstAttribute="leading" secondItem="yO6-5a-yFo" secondAttribute="leading" constant="16" id="l75-vE-DaG"/>
+                            <constraint firstItem="x5M-zT-xRa" firstAttribute="top" secondItem="Oaj-Zw-aRX" secondAttribute="bottom" constant="50" id="msJ-L7-vBj"/>
                             <constraint firstItem="UHx-lq-mQa" firstAttribute="leading" secondItem="JJ3-Pu-Cya" secondAttribute="leading" id="rAj-rd-sZz"/>
-                            <constraint firstItem="x5M-zT-xRa" firstAttribute="top" secondItem="yO6-5a-yFo" secondAttribute="top" constant="50" id="t1y-bA-n6y"/>
                             <constraint firstItem="4ng-yL-lMm" firstAttribute="top" secondItem="3li-D5-p2S" secondAttribute="bottom" constant="48" id="taj-gq-FhZ"/>
+                            <constraint firstItem="Oaj-Zw-aRX" firstAttribute="leading" secondItem="yO6-5a-yFo" secondAttribute="leading" constant="16" id="vg5-el-8wY"/>
                             <constraint firstItem="9MH-1j-e5C" firstAttribute="leading" secondItem="x5M-zT-xRa" secondAttribute="leading" id="wZj-kX-pJn"/>
+                            <constraint firstItem="Oaj-Zw-aRX" firstAttribute="top" secondItem="yO6-5a-yFo" secondAttribute="top" id="zmx-qc-Mht"/>
                         </constraints>
                     </view>
                     <navigationItem key="navigationItem" id="FHR-rE-4Jv"/>
@@ -129,6 +141,7 @@
                         <outlet property="firstNameTextField" destination="x5M-zT-xRa" id="M51-Yg-caV"/>
                         <outlet property="lastNameTextField" destination="9MH-1j-e5C" id="tbC-gh-AUI"/>
                         <outlet property="passwordTextField" destination="3li-D5-p2S" id="0MU-Ji-w9T"/>
+                        <outlet property="saveButton" destination="4ng-yL-lMm" id="Opx-6K-fnP"/>
                         <outlet property="serviceCategoryTextField" destination="JJ3-Pu-Cya" id="svH-U4-NtF"/>
                     </connections>
                 </viewController>

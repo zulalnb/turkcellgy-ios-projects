@@ -8,7 +8,13 @@
 import Foundation
 
 class User {
-    var firstName: String?
-    var lastName: String?
-    var serviceCategory: String?
+    let firstName: String
+    let lastName: String
+    let serviceCategory: String
+    
+    init(firstName: String, lastName: String, serviceCategory: String) {
+        self.firstName = firstName
+        self.lastName = lastName
+        self.serviceCategory = serviceCategory
+    }
 }
