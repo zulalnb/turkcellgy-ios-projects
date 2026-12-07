@@ -102,6 +102,7 @@ class SignInViewController: UIViewController {
        ) {
            let userID = user.uid
 
+           // Profil ve metadata tek atomik yazmayla güncellenir; metadata ana ekranda canlı güncellemeyi tetikler.
            let updates: [String: Any] = [
                "users/\(userID)/firstName": firstName,
                "users/\(userID)/lastName": lastName,
@@ -117,6 +118,7 @@ class SignInViewController: UIViewController {
                guard let self else { return }
 
                if let error {
+                   // Veritabanı kaydı başarısız olursa sahipsiz Auth hesabı kalmaması için geri alma başlatılır.
                    self.rollbackAccountCreation(user: user) { cleanupError in
                        DispatchQueue.main.async {
                            self.setLoading(false)
@@ -143,6 +145,7 @@ class SignInViewController: UIViewController {
 
                DispatchQueue.main.async {
                    self.setLoading(false)
+                   self.view.endEditing(true)
                    self.dismiss(animated: true)
                }
            }
@@ -150,6 +153,7 @@ class SignInViewController: UIViewController {
 
        // MARK: - Rollback
 
+       // Önce yarım kalan veritabanı kaydını, ardından Auth hesabını siler.
        private func rollbackAccountCreation(
            user: FirebaseAuth.User,
            completion: @escaping (String?) -> Void
@@ -216,6 +220,7 @@ class SignInViewController: UIViewController {
        // MARK: - Actions
 
        @IBAction func saveButtonTapped(_ sender: Any) {
+           // Çift tıklamayla aynı kayıt isteğinin tekrar gönderilmesini engeller.
            guard !isSubmitting else { return }
 
            guard

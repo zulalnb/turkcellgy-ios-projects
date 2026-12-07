@@ -50,6 +50,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
         // MARK: - User Profile
 
+        // Auth hesabı olup veritabanı profili eksik kalan tutarsız kayıtları kontrol eder.
         private func checkUserProfile(user: FirebaseAuth.User) {
             let userRef = Database.database()
                 .reference()

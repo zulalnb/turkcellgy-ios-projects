@@ -9,15 +9,15 @@ import UIKit
 import FirebaseAuth
 import FirebaseDatabase
 
+// Uygulama açılışında tüm hizmet veren kişilerin adı, soyadı ve hizmet konusu listelenecektir.
+// Eğer kullanıcı hizmet vermek isterse giriş yapması gerekecektir.
+// Ekranda giriş yap butonu bulunacaktır. Bu butona basıldığında kullanıcı giriş ekranı açılacaktır.
+// Giriş eposta ve şifre ile olacaktır.
+// Giriş ekranında kullanıcıdan ad, soyad ve hizmet bilgileri alınacaktır.
+// Giriş yaptıktan sonra ana ekrana geri dönülecek ve giriş yap butonu kaybolacaktır.
+// Uygulama açıldığında kullanıcı daha önce giriş yapmışsa otomatik giriş yapmış olacaktır.
+
 class ViewController: UIViewController {
-    
-    // Uygulama açılışında tüm hizmet veren kişilerin adı, soyadı ve hizmet konusu listelenecektir.
-    // Eğer kullanıcı hizmet vermek isterse giriş yapması gerekecektir.
-    // Ekranda giriş yap butonu bulunacaktır. Bu butona basıldığında kullanıcı giriş ekranı açılacaktır.
-    // Giriş eposta ve şifre ile olacaktır.
-    // Giriş ekranında kullanıcıdan ad, soyad ve hizmet bilgileri alınacaktır.
-    // Giriş yaptıktan sonra ana ekrana geri dönülecek ve giriş yap butonu kaybolacaktır.
-    // Uygulama açıldığında kullanıcı daha önce giriş yapmışsa otomatik giriş yapmış olacaktır.
     
     @IBOutlet weak var serviceProvidersTableView: UITableView!
     @IBOutlet weak var signInButton: UIButton!
@@ -32,6 +32,7 @@ class ViewController: UIViewController {
     
     private var loadedUserKeys: Set<String> = []
     private var displayedUserKeys: [String] = []
+    private var userCreatedAtByKey: [String: Double] = [:]
     private var lastLoadedKey: String?
     private var lastLoadedCreatedAt: Double?
     private var newestLoadedKey: String?
@@ -42,6 +43,8 @@ class ViewController: UIViewController {
     private var lastPageErrorMessage: String?
 
     private var metadataObserverHandle: DatabaseHandle?
+    private var userObserverHandles: [String: DatabaseHandle] = [:]
+    private var isObservingUsers = false
     private var isFetchingNewProviders = false
     private var latestKnownCreatedAt: Double?
     private var lastHandledLatestCreatedAt: Double?
@@ -77,8 +80,10 @@ class ViewController: UIViewController {
         return button
     }()
     
+    // Ekran bellekten silinirken Firebase dinleyicilerini kapatarak sızıntıyı önler.
     deinit {
         stopObservingMetadata()
+        stopObservingLoadedUsers()
     }
     
     override func viewDidLoad() {
@@ -92,6 +97,7 @@ class ViewController: UIViewController {
         super.viewWillAppear(animated)
         updateSignInButton()
         startObservingMetadata()
+        startObservingLoadedUsers()
         checkUserProfile()
     }
     
@@ -107,7 +113,9 @@ class ViewController: UIViewController {
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
         isViewVisible = false
+        // Ekran görünmezken gereksiz ağ dinlemesini durdurur.
         stopObservingMetadata()
+        stopObservingLoadedUsers()
     }
     
     // MARK: - Setup
@@ -115,6 +123,12 @@ class ViewController: UIViewController {
     private func setupTableView() {
         let cellNib = UINib(nibName: "ServiceProviderTableViewCell", bundle: nil)
         serviceProvidersTableView.register(cellNib, forCellReuseIdentifier: cellReuseIdentifier)
+        serviceProvidersTableView.rowHeight = 68
+        // Üste ekleme/silme sırasında contentOffset hesabının sapmaması için tahmini yükseklik kapatılır.
+        serviceProvidersTableView.estimatedRowHeight = 0
+        serviceProvidersTableView.estimatedSectionHeaderHeight = 0
+        serviceProvidersTableView.estimatedSectionFooterHeight = 0
+        serviceProvidersTableView.separatorInset = UIEdgeInsets(top: 0, left: 16, bottom: 0, right: 16)
         serviceProvidersTableView.tableFooterView = UIView(frame: .zero)
     }
     
@@ -140,50 +154,47 @@ class ViewController: UIViewController {
         updateTableState()
         
         let orderedQuery = usersRef.queryOrdered(byChild: "createdAt")
+        // Ek sorgu atmadan devamında veri olup olmadığını anlamak için 1 fazla kayıt çekilir.
+        let fetchLimit = pageSize + 1
         let query: DatabaseQuery
         if let lastKey = lastLoadedKey, let lastCreatedAt = lastLoadedCreatedAt {
+            // En son yüklenen kayıttan önceki sayfayı cursor bazlı çeker.
             query = orderedQuery
                 .queryEnding(beforeValue: lastCreatedAt, childKey: lastKey)
-                .queryLimited(toLast: pageSize)
+                .queryLimited(toLast: fetchLimit)
         } else {
             query = orderedQuery
-                .queryLimited(toLast: pageSize)
+                .queryLimited(toLast: fetchLimit)
         }
         
-        query.getData { [weak self] error, snapshot in
+        query.observeSingleEvent(of: .value, with: { [weak self] snapshot in
             DispatchQueue.main.async {
                 guard let self else { return }
                 
                 self.isLoadingPage = false
                 
-                if let error {
-                    self.lastPageErrorMessage = error.localizedDescription
-                    self.updateTableState()
-                    self.showRetryAlert(message: error.localizedDescription) { [weak self] in
-                        self?.loadNextPage()
-                    }
-                    return
-                }
-                
                 let childSnapshots = self.newestFirstChildren(of: snapshot)
-                let (newUsers, newUserKeys) = self.makeUsers(from: childSnapshots)
+                let hasMore = childSnapshots.count > Int(self.pageSize)
+                let pageSnapshots = hasMore ? Array(childSnapshots.prefix(Int(self.pageSize))) : childSnapshots
+                let (newUsers, newUserKeys) = self.makeUsers(from: pageSnapshots)
                 
-                if let oldest = childSnapshots.last {
+                if let oldest = pageSnapshots.last {
                     self.lastLoadedKey = oldest.key
                     self.lastLoadedCreatedAt = self.createdAt(from: oldest)
                 }
                 
-                if childSnapshots.count < Int(self.pageSize) {
-                    self.hasMoreData = false
-                }
+                self.hasMoreData = hasMore
                 
-                self.users.append(contentsOf: newUsers)
-                self.displayedUserKeys.append(contentsOf: newUserKeys)
-                self.serviceProvidersTableView.reloadData()
+                if !newUsers.isEmpty {
+                    self.users.append(contentsOf: newUsers)
+                    self.displayedUserKeys.append(contentsOf: newUserKeys)
+                    self.serviceProvidersTableView.reloadData()
+                    self.observeUsers(forKeys: newUserKeys)
+                }
                 
                 if !self.hasLoadedFirstPage {
                     self.hasLoadedFirstPage = true
-                    if let newest = childSnapshots.first {
+                    if let newest = pageSnapshots.first {
                         self.updateNewestLoaded(with: newest)
                     }
                 }
@@ -191,9 +202,21 @@ class ViewController: UIViewController {
                 self.updateTableState()
                 self.fetchNewProvidersIfNeeded()
             }
-        }
+        }, withCancel: { [weak self] error in
+            DispatchQueue.main.async {
+                guard let self else { return }
+                
+                self.isLoadingPage = false
+                self.lastPageErrorMessage = error.localizedDescription
+                self.updateTableState()
+                self.showRetryAlert(message: error.localizedDescription) { [weak self] in
+                    self?.loadNextPage()
+                }
+            }
+        })
     }
     
+    // Firebase artan sırada döndüğü için en yeni kayıtlar başa gelecek şekilde ters çevrilir.
     private func newestFirstChildren(of snapshot: DataSnapshot?) -> [DataSnapshot] {
         Array(((snapshot?.children.allObjects as? [DataSnapshot]) ?? []).reversed())
     }
@@ -204,6 +227,7 @@ class ViewController: UIViewController {
         
         for childSnapshot in childSnapshots {
             let key = childSnapshot.key
+            // Sayfalama ve canlı güncelleme çakışmalarında mükerrer kaydı engeller.
             guard !loadedUserKeys.contains(key) else { continue }
             guard let value = childSnapshot.value as? [String: Any] else { continue }
             
@@ -214,6 +238,7 @@ class ViewController: UIViewController {
             )
             
             loadedUserKeys.insert(key)
+            userCreatedAtByKey[key] = createdAt(from: childSnapshot)
             newUsers.append(user)
             newUserKeys.append(key)
         }
@@ -239,6 +264,7 @@ class ViewController: UIViewController {
         fetchNewProviders()
     }
     
+    // Yalnızca yüklü en yeni kayıttan (newestLoadedCreatedAt) daha yeni kayıtları çeker.
     private func fetchNewProviders() {
         isFetchingNewProviders = true
         
@@ -248,37 +274,42 @@ class ViewController: UIViewController {
         if let newestLoadedCreatedAt, let newestLoadedKey {
             query = orderedQuery.queryStarting(afterValue: newestLoadedCreatedAt, childKey: newestLoadedKey)
         } else {
-            query = orderedQuery.queryLimited(toLast: pageSize)
+            query = orderedQuery.queryLimited(toLast: pageSize + 1)
         }
         
-        query.getData { [weak self] error, snapshot in
+        query.observeSingleEvent(of: .value, with: { [weak self] snapshot in
             DispatchQueue.main.async {
                 guard let self else { return }
                 
                 self.isFetchingNewProviders = false
                 
-                if let error {
-                    self.lastHandledLatestCreatedAt = nil
-                    self.showAlert(message: "Yeni hizmet sağlayıcılar yüklenemedi: \(error.localizedDescription)")
-                    return
-                }
-                
                 let childSnapshots = self.newestFirstChildren(of: snapshot)
-                if let newest = childSnapshots.first {
+                let hasMoreInitial = isInitialFill && childSnapshots.count > Int(self.pageSize)
+                let targetSnapshots = hasMoreInitial ? Array(childSnapshots.prefix(Int(self.pageSize))) : childSnapshots
+                
+                if let newest = targetSnapshots.first {
                     self.updateNewestLoaded(with: newest)
                 }
-                if isInitialFill, self.lastLoadedKey == nil, let oldest = childSnapshots.last {
+                if isInitialFill, self.lastLoadedKey == nil, let oldest = targetSnapshots.last {
                     self.lastLoadedKey = oldest.key
                     self.lastLoadedCreatedAt = self.createdAt(from: oldest)
-                    self.hasMoreData = childSnapshots.count >= Int(self.pageSize)
+                    self.hasMoreData = hasMoreInitial
                 }
                 
-                let (newUsers, newUserKeys) = self.makeUsers(from: childSnapshots)
+                let (newUsers, newUserKeys) = self.makeUsers(from: targetSnapshots)
                 let containsOwnRecord = Auth.auth().currentUser.map { newUserKeys.contains($0.uid) } ?? false
                 self.insertNewProvidersAtTop(newUsers, keys: newUserKeys, scrollToTop: containsOwnRecord)
                 self.fetchNewProvidersIfNeeded()
             }
-        }
+        }, withCancel: { [weak self] error in
+            DispatchQueue.main.async {
+                guard let self else { return }
+                
+                self.isFetchingNewProviders = false
+                self.lastHandledLatestCreatedAt = nil
+                self.showAlert(message: "Yeni hizmet sağlayıcılar yüklenemedi: \(error.localizedDescription)")
+            }
+        })
     }
     
     private func insertNewProvidersAtTop(_ newUsers: [User], keys: [String], scrollToTop: Bool) {
@@ -292,22 +323,27 @@ class ViewController: UIViewController {
         
         users.insert(contentsOf: newUsers, at: 0)
         displayedUserKeys.insert(contentsOf: keys, at: 0)
-        updateTableState()
+        defer { observeUsers(forKeys: keys) }
         
         guard !wasEmpty else {
             tableView.reloadData()
+            updateTableState()
             return
         }
         
         let insertedRows = newUsers.indices.map { IndexPath(row: $0, section: 0) }
         
+        // Kullanıcının kendi kaydıysa başa kaydırılır; ekran henüz görünmüyorsa viewDidAppear'a ertelenir.
         if scrollToTop {
-            UIView.performWithoutAnimation {
-                tableView.insertRows(at: insertedRows, with: .none)
-            }
             if isViewVisible {
+                UIView.performWithoutAnimation {
+                    tableView.insertRows(at: insertedRows, with: .none)
+                }
+                updateTableState()
                 scrollToFirstRow()
             } else {
+                tableView.reloadData()
+                updateTableState()
                 pendingScrollToTop = true
             }
             return
@@ -315,9 +351,11 @@ class ViewController: UIViewController {
         
         if wasFirstRowVisible {
             tableView.insertRows(at: insertedRows, with: .automatic)
+            updateTableState()
             return
         }
         
+        // Kullanıcı aşağıda geziniyorsa okuduğu satırın kaymaması için scroll konumu sabit tutulur.
         UIView.performWithoutAnimation {
             tableView.insertRows(at: insertedRows, with: .none)
             tableView.layoutIfNeeded()
@@ -326,6 +364,7 @@ class ViewController: UIViewController {
                 tableView.contentOffset.y = tableView.rectForRow(at: shiftedIndexPath).minY - anchorOffset
             }
         }
+        updateTableState()
         
         hasUnseenNewProviders = true
         setNewProvidersOverlayVisible(true)
@@ -342,6 +381,7 @@ class ViewController: UIViewController {
     
     // MARK: - Metadata Listener
     
+    // Tüm users düğümü yerine yalnızca metadata izlenir; yeni kayıt geldiğinde fark çekilir.
     private func startObservingMetadata() {
         guard metadataObserverHandle == nil else { return }
         
@@ -364,6 +404,166 @@ class ViewController: UIViewController {
         guard let handle = metadataObserverHandle else { return }
         metadataRef.removeObserver(withHandle: handle)
         metadataObserverHandle = nil
+    }
+    
+    // MARK: - Loaded User Listeners
+    
+    private func startObservingLoadedUsers() {
+        isObservingUsers = true
+        observeUsers(forKeys: displayedUserKeys)
+    }
+    
+    private func stopObservingLoadedUsers() {
+        isObservingUsers = false
+        guard !userObserverHandles.isEmpty else { return }
+        
+        for (key, handle) in userObserverHandles {
+            usersRef.child(key).removeObserver(withHandle: handle)
+        }
+        userObserverHandles.removeAll()
+    }
+    
+    private func observeUsers(forKeys keys: [String]) {
+        guard isObservingUsers else { return }
+        
+        for key in keys {
+            observeUser(forKey: key)
+        }
+    }
+    
+    private func observeUser(forKey key: String) {
+        guard isObservingUsers, userObserverHandles[key] == nil else { return }
+        
+        let userRef = usersRef.child(key)
+        let handle = userRef.observe(.value, with: { [weak self] snapshot in
+            DispatchQueue.main.async {
+                guard let self, self.userObserverHandles[key] != nil else { return }
+                self.handleObservedUserSnapshot(snapshot, forKey: key)
+            }
+        }, withCancel: { [weak self] _ in
+            DispatchQueue.main.async {
+                self?.userObserverHandles.removeValue(forKey: key)
+            }
+        })
+        
+        userObserverHandles[key] = handle
+    }
+    
+    private func stopObservingUser(forKey key: String) {
+        guard let handle = userObserverHandles.removeValue(forKey: key) else { return }
+        usersRef.child(key).removeObserver(withHandle: handle)
+    }
+    
+    private func handleObservedUserSnapshot(_ snapshot: DataSnapshot, forKey key: String) {
+        guard snapshot.exists(), let value = snapshot.value as? [String: Any] else {
+            handleDeletedUser(forKey: key)
+            return
+        }
+        
+        handleUpdatedUser(forKey: key, value: value, snapshot: snapshot)
+    }
+    
+    private func handleUpdatedUser(forKey key: String, value: [String: Any], snapshot: DataSnapshot) {
+        guard let index = displayedUserKeys.firstIndex(of: key), index < users.count else {
+            stopObservingUser(forKey: key)
+            return
+        }
+        
+        // Cursor olarak tutulan kaydın createdAt değeri değiştiyse ilgili cursor güncellenir.
+        let updatedCreatedAt = createdAt(from: snapshot)
+        userCreatedAtByKey[key] = updatedCreatedAt
+        if key == newestLoadedKey {
+            newestLoadedCreatedAt = updatedCreatedAt
+        }
+        if key == lastLoadedKey {
+            lastLoadedCreatedAt = updatedCreatedAt
+        }
+        
+        let updatedUser = User(
+            firstName: value["firstName"] as? String ?? "",
+            lastName: value["lastName"] as? String ?? "",
+            serviceCategory: value["serviceCategory"] as? String ?? ""
+        )
+        
+        let currentUser = users[index]
+        guard currentUser.firstName != updatedUser.firstName ||
+              currentUser.lastName != updatedUser.lastName ||
+              currentUser.serviceCategory != updatedUser.serviceCategory else {
+            return
+        }
+        
+        users[index] = updatedUser
+        
+        let indexPath = IndexPath(row: index, section: 0)
+        // Performans için yalnızca ekranda görünür satır yenilenir.
+        if serviceProvidersTableView.indexPathsForVisibleRows?.contains(indexPath) == true {
+            serviceProvidersTableView.reloadRows(at: [indexPath], with: .fade)
+        }
+    }
+    
+    private func handleDeletedUser(forKey key: String) {
+        stopObservingUser(forKey: key)
+        loadedUserKeys.remove(key)
+        userCreatedAtByKey.removeValue(forKey: key)
+        
+        guard let index = displayedUserKeys.firstIndex(of: key), index < users.count else {
+            return
+        }
+        
+        let tableView: UITableView = serviceProvidersTableView
+        let anchorIndexPath = tableView.indexPathsForVisibleRows?.first
+        let anchorOffset = anchorIndexPath.map { tableView.rectForRow(at: $0).minY - tableView.contentOffset.y }
+        
+        users.remove(at: index)
+        displayedUserKeys.remove(at: index)
+        updateCursorsAfterDeleting(key: key)
+        
+        let deletedIndexPath = IndexPath(row: index, section: 0)
+        
+        // Görünen ilk satırın üstünden kayıt silinirse scroll zıplamasını önlemek için offset telafi edilir.
+        if let anchorIndexPath, let anchorOffset, index < anchorIndexPath.row {
+            UIView.performWithoutAnimation {
+                tableView.deleteRows(at: [deletedIndexPath], with: .none)
+                tableView.layoutIfNeeded()
+                let shiftedIndexPath = IndexPath(row: anchorIndexPath.row - 1, section: 0)
+                let targetY = tableView.rectForRow(at: shiftedIndexPath).minY - anchorOffset
+                let minY = -tableView.adjustedContentInset.top
+                let maxY = max(minY, tableView.contentSize.height - tableView.bounds.height + tableView.adjustedContentInset.bottom)
+                tableView.contentOffset.y = min(max(targetY, minY), maxY)
+            }
+        } else {
+            tableView.deleteRows(at: [deletedIndexPath], with: .automatic)
+        }
+        
+        updateTableState()
+        
+        if users.isEmpty || (hasUnseenNewProviders && isFirstRowMoreThanHalfVisible) {
+            hasUnseenNewProviders = false
+            setNewProvidersOverlayVisible(false)
+        }
+        
+        // Silmeler sonrası listede az kayıt kaldıysa sonraki sayfa otomatik yüklenir.
+        if hasMoreData, !isLoadingPage, lastPageErrorMessage == nil, users.count <= 3 {
+            loadNextPage()
+        }
+    }
+    
+    // En yeni kayıt silinirse üst cursor yeni ilk elemana taşınır; alt cursor sayfalama sürerken korunur.
+    private func updateCursorsAfterDeleting(key: String) {
+        if key == newestLoadedKey {
+            if let firstKey = displayedUserKeys.first {
+                newestLoadedKey = firstKey
+                newestLoadedCreatedAt = userCreatedAtByKey[firstKey]
+            } else {
+                newestLoadedKey = nil
+                newestLoadedCreatedAt = nil
+            }
+        }
+        
+        if displayedUserKeys.isEmpty && !hasMoreData {
+            lastLoadedKey = nil
+            lastLoadedCreatedAt = nil
+        }
     }
     
     private func extractTimestamp(from snapshot: DataSnapshot) -> Double? {
@@ -423,7 +623,9 @@ class ViewController: UIViewController {
     
     private func updateTableState() {
         if users.isEmpty {
-            serviceProvidersTableView.tableFooterView = UIView(frame: .zero)
+            if serviceProvidersTableView.tableFooterView?.frame.height != 0 {
+                serviceProvidersTableView.tableFooterView = UIView(frame: .zero)
+            }
             
             if isLoadingPage {
                 serviceProvidersTableView.backgroundView = makeLoadingBackgroundView()
@@ -445,7 +647,7 @@ class ViewController: UIViewController {
                 serviceProvidersTableView.tableFooterView = makeLoadingFooterView()
             } else if let errorMessage = lastPageErrorMessage {
                 serviceProvidersTableView.tableFooterView = makeRetryFooterView(message: errorMessage)
-            } else {
+            } else if serviceProvidersTableView.tableFooterView?.frame.height != 0 {
                 serviceProvidersTableView.tableFooterView = UIView(frame: .zero)
             }
         }
@@ -667,6 +869,7 @@ extension ViewController: UITableViewDataSource, UITableViewDelegate {
         return cell
     }
     
+    // Listenin sonuna 3 satır kala sonraki sayfayı önceden yükler.
     func tableView(_ tableView: UITableView, willDisplay cell: UITableViewCell, forRowAt indexPath: IndexPath) {
         let thresholdIndex = max(0, users.count - 3)
         if indexPath.row >= thresholdIndex, !isLoadingPage, hasMoreData, lastPageErrorMessage == nil {
