@@ -12,60 +12,77 @@ import CoreLocation
 
 class ViewController: UIViewController, CLLocationManagerDelegate {
     
-    @IBOutlet weak var googleMapView: GMSMapView!
-    @IBOutlet weak var appleMapView: MKMapView!
+    @IBOutlet weak var mapContainerView: UIView!
     @IBOutlet weak var mapTypeSegment: UISegmentedControl!
+    
+    private var googleMapView: GMSMapView?
+    private var appleMapView: MKMapView?
     
     let latitude = 41.012102
     let longitude = 28.981644
     let zoom: Float = 14.0
     
-    var locationManager: CLLocationManager!
+    var locationManager: CLLocationManager?
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        // Do any additional setup after loading the view.
-        
-        googleMapView.isHidden = false
-        appleMapView.isHidden = true
         
         setupGoogleMap()
     }
     
-    
     @IBAction func mapTypeChanged(_ sender: UISegmentedControl) {
         let isGoogleMaps = sender.selectedSegmentIndex == 0
         
-        googleMapView.isHidden = !isGoogleMaps
-        appleMapView.isHidden = isGoogleMaps
-        
         if !isGoogleMaps {
-            if locationManager == nil {
+            if appleMapView == nil {
                 setupAppleMap()
-            } else if locationManager.authorizationStatus == .denied ||
-                        locationManager.authorizationStatus == .restricted {
+            } else if let status = locationManager?.authorizationStatus,
+                      status == .denied || status == .restricted {
                 showLocationPermissionAlert()
             }
         }
+        
+        googleMapView?.isHidden = !isGoogleMaps
+        appleMapView?.isHidden = isGoogleMaps
+    }
+    
+    private func pinToMapContainer(_ mapView: UIView) {
+        mapView.translatesAutoresizingMaskIntoConstraints = false
+        mapContainerView.addSubview(mapView)
+        
+        NSLayoutConstraint.activate([
+            mapView.topAnchor.constraint(equalTo: mapContainerView.topAnchor),
+            mapView.leadingAnchor.constraint(equalTo: mapContainerView.leadingAnchor),
+            mapView.trailingAnchor.constraint(equalTo: mapContainerView.trailingAnchor),
+            mapView.bottomAnchor.constraint(equalTo: mapContainerView.bottomAnchor)
+        ])
     }
     
     func setupGoogleMap() {
-        googleMapView.camera = GMSCameraPosition.camera(withLatitude: latitude, longitude: longitude, zoom: zoom)
+        let options = GMSMapViewOptions()
+        options.camera = GMSCameraPosition.camera(withLatitude: latitude, longitude: longitude, zoom: zoom)
+        
+        let mapView = GMSMapView(options: options)
+        pinToMapContainer(mapView)
+        googleMapView = mapView
         
         let marker = GMSMarker()
         marker.position = CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
-        
         marker.title = "Topkapı Sarayı"
         marker.snippet = "İstanbul"
-        
-        marker.map = googleMapView
+        marker.map = mapView
     }
     
     func setupAppleMap() {
-        locationManager = CLLocationManager()
-        locationManager.delegate = self
-        locationManager.desiredAccuracy = kCLLocationAccuracyBest
-        locationManager.requestAlwaysAuthorization()
+        let mapView = MKMapView()
+        pinToMapContainer(mapView)
+        appleMapView = mapView
+        
+        let manager = CLLocationManager()
+        manager.delegate = self
+        manager.desiredAccuracy = kCLLocationAccuracyBest
+        manager.requestAlwaysAuthorization()
+        locationManager = manager
     }
     
     func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
@@ -90,7 +107,7 @@ class ViewController: UIViewController, CLLocationManagerDelegate {
         let coordinate = location.coordinate
         
         let annotation = MapAnnotation(coordinate: coordinate)
-        appleMapView.addAnnotation(annotation)
+        appleMapView?.addAnnotation(annotation)
         
         let region = MKCoordinateRegion(
             center: coordinate,
@@ -98,7 +115,7 @@ class ViewController: UIViewController, CLLocationManagerDelegate {
             longitudinalMeters: 2500
         )
         
-        appleMapView.setRegion(region, animated: true)
+        appleMapView?.setRegion(region, animated: true)
     }
     
     func locationManager(_ manager: CLLocationManager, didFailWithError error: any Error) {
@@ -114,7 +131,8 @@ class ViewController: UIViewController, CLLocationManagerDelegate {
         
         let settingsAction = UIAlertAction(title: "Ayarları Aç", style: .default, handler: openAppSettings)
         
-        let cancelAction = UIAlertAction(title: "Vazgeç", style: .cancel) { _ in
+        let cancelAction = UIAlertAction(title: "Vazgeç", style: .cancel) { [weak self] _ in
+            guard let self else { return }
             self.mapTypeSegment.selectedSegmentIndex = 0
             self.mapTypeChanged(self.mapTypeSegment)
         }
@@ -134,7 +152,6 @@ class ViewController: UIViewController, CLLocationManagerDelegate {
             }
         }
     }
-    
     
 }
 

@@ -216,7 +216,7 @@ Uygulama projelerinin yanı sıra iOS geliştirme sürecinde kullanılan temel k
       <td colspan="2"><strong>İleri Lokasyon İşlemleri</strong></td>
     </tr>
     <tr>
-      <td><a href="MapsBasics/">Maps Basics</a></td>
+      <td><a href="MapBasics/">Map Basics</a></td>
       <td>CoreLocation, MapKit, Google Maps</td>
     </tr>
     <tr>
