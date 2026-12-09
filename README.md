@@ -205,7 +205,7 @@ Uygulama projelerinin yanı sıra iOS geliştirme sürecinde kullanılan temel k
       <td colspan="2"><strong>İnternet Tabanlı İşlemler</strong></td>
     </tr>
        <tr>
-      <td><a href="NetworkBascis/">Network Basics</a></td>
+      <td><a href="NetworkBasics/">Network Basics</a></td>
       <td>URLSession, Alamofire</td>
     </tr>
     <tr>
@@ -227,7 +227,7 @@ Uygulama projelerinin yanı sıra iOS geliştirme sürecinde kullanılan temel k
       <td>Keychain İşlemleri</td>
     </tr>
     <tr>
-      <td><a href="NotificationCenterBasics/">Notification Center Basics</a></td>
+      <td><a href="NotificationBasics/">Notification Basics</a></td>
       <td>Notification Center İşlemleri</td>
     </tr>
     <tr>

@@ -13,13 +13,13 @@
   "files": [
     {
       "kind": "folder",
-      "path": "NotificationCenterBasics",
+      "path": "NotificationBasics",
       "target-membership": [
-        "NotificationCenterBasics",
+        "NotificationBasics",
       ],
       "membership-exceptions": [
         {
-          "target": "NotificationCenterBasics",
+          "target": "NotificationBasics",
           "exclusions": [
             "Info.plist",
           ],
@@ -29,15 +29,15 @@
       "kind": "group",
       "name": "Products",
       "children": [
-        { "path": "<PRODUCTS>/NotificationCenterBasics.app", "id": "5D4ECC7030A8836800F463A7", "type": "wrapper.application", "index": false },
+        { "path": "<PRODUCTS>/NotificationBasics.app", "id": "5D4ECC7030A8836800F463A7", "type": "wrapper.application", "index": false },
       ],
     },
   ],
   "targets": [
     {
-      "name": "NotificationCenterBasics",
+      "name": "NotificationBasics",
       "id": "5D4ECC6F30A8836800F463A7",
-      "product": "Products/NotificationCenterBasics.app",
+      "product": "Products/NotificationBasics.app",
       "product-type": "application",
       "build-phases": [
         "compile-sources",
@@ -51,8 +51,8 @@
         "CURRENT_PROJECT_VERSION": "1",
         "DEVELOPMENT_TEAM": "HJR9SZ84L5",
         "GENERATE_INFOPLIST_FILE": "YES",
-        "INFOPLIST_FILE": "NotificationCenterBasics/Info.plist",
-        "INFOPLIST_KEY_CFBundleDisplayName": "Notification Center",
+        "INFOPLIST_FILE": "NotificationBasics/Info.plist",
+        "INFOPLIST_KEY_CFBundleDisplayName": "Notification Basics",
         "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents": "YES",
         "INFOPLIST_KEY_UILaunchStoryboardName": "LaunchScreen",
         "INFOPLIST_KEY_UIMainStoryboardFile": "Main",
@@ -64,7 +64,7 @@
           "@executable_path/Frameworks",
         ],
         "MARKETING_VERSION": "1.0",
-        "PRODUCT_BUNDLE_IDENTIFIER": "com.zulalnb.NotificationCenterBasics",
+        "PRODUCT_BUNDLE_IDENTIFIER": "com.zulalnb.NotificationBasics",
         "PRODUCT_NAME": "$(TARGET_NAME)",
         "STRING_CATALOG_GENERATE_SYMBOLS": "YES",
         "SUPPORTED_PLATFORMS": "iphoneos iphonesimulator",
