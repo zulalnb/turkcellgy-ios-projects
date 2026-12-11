@@ -91,3 +91,10 @@ Bu projede:
 - Storyboard üzerinden Show Segue bağlantıları oluşturma.
 - Navigation Bar ve Bar Button Item kullanma.
 - Navigation Item ile ekran başlıklarını ve navigasyon kontrollerini yapılandırma.
+
+## Kaynaklar
+
+- [`UINavigationController` API referansı | Apple Developer](https://developer.apple.com/documentation/uikit/uinavigationcontroller) — Navigation Controller, navigation stack ve ekran geçişleri
+- [View Controller’ları gösterme ve gizleme | Apple Developer](https://developer.apple.com/documentation/uikit/showing-and-hiding-view-controllers) — UIKit’te segue ve ekran gösterimi
+- [`UINavigationItem` API referansı | Apple Developer](https://developer.apple.com/documentation/uikit/uinavigationitem) — Navigation Bar başlığı ve öğeleri
+- [`UIBarButtonItem` API referansı | Apple Developer](https://developer.apple.com/documentation/uikit/uibarbuttonitem) — Navigation Bar ve araç çubuklarındaki butonlar

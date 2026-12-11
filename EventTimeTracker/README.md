@@ -113,3 +113,10 @@ Bu sayede aynı tarih formatlama kodu hem ekran açılışında hem de buton etk
 - Storyboard üzerinden IBOutlet ve IBAction bağlantıları kurma
 - Kullanıcı etkileşimlerini yakalama
 - Tekrarlanan işlemleri yardımcı metotlarla düzenleme
+
+## Kaynaklar
+
+- [`Date` API referansı](https://developer.apple.com/documentation/foundation/date) — Belirli bir zaman noktasını temsil etme
+- [`DateFormatter` API referansı](https://developer.apple.com/documentation/foundation/dateformatter) — Tarih ve saati metin olarak biçimlendirme; güncel Swift kodlarında `Date.FormatStyle` seçeneği de bulunur
+- [`viewWillAppear(_:)` API referansı](https://developer.apple.com/documentation/uikit/uiviewcontroller/viewwillappear%28_%3A%29) — View ekranda görünmeden önce çalışan yaşam döngüsü metodu
+- [`viewIsAppearing(_:)` API referansı](https://developer.apple.com/documentation/uikit/uiviewcontroller/viewisappearing%28_%3A%29) — View görünür hâle gelirken çalışan yaşam döngüsü metodu

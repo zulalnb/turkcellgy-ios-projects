@@ -91,3 +91,10 @@ Her iki değer de beklenen değerlerle eşleştiğinde giriş başarılı kabul 
 - `if-else` koşul yapılarını kullanma.
 - `&&` operatörüyle birden fazla koşulu kontrol etme.
 - Basit form doğrulama mantığını uygulama.
+
+## Kaynaklar
+
+- [`UITextField` API referansı](https://developer.apple.com/documentation/uikit/uitextfield) — Metin alanlarından kullanıcı girdisi alma
+- [`isSecureTextEntry` API referansı](https://developer.apple.com/documentation/uikit/uitextinputtraits/issecuretextentry) — Şifre metnini gizleme
+- [Swift’te kontrol akışı](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/controlflow/) — `if` ve `else` koşullarının kullanımı
+- [`UIControl.Event` API referansı](https://developer.apple.com/documentation/uikit/uicontrol/event) — Buton gibi kontrollerde kullanıcı etkileşimlerini işleme

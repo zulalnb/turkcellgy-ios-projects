@@ -1,144 +1,171 @@
 # Camera And Gallery
 
-Bu uygulama, iOS uygulamalarında kamera erişim izinlerinin kontrol edilmesini ve kamera üzerinden çekilen bir görselin uygulama arayüzünde görüntülenmesini göstermek amacıyla hazırlanmıştır.
+Bu uygulama, iOS’ta kameradan fotoğraf çekmeyi ve fotoğraf arşivinden görsel seçmeyi gösterir. Seçilen veya çekilen görsel uygulama ekranındaki `UIImageView` bileşeninde görüntülenir.
 
-Uygulama, UIKit ve AVFoundation framework'leri kullanılarak geliştirilmiştir.
+Uygulama UIKit ve AVFoundation framework’leriyle, Storyboard tabanlı bir arayüz kullanılarak geliştirilmiştir.
 
 ## Ekran Görüntüsü
 
-<p align="center">
-  <img src="./screenshots/home.png" alt="Camera And Gallery" width="300">
-</p>
+\<p align="center">   \<img src="./screenshots/home.png" alt="Camera And Gallery ana ekranı" width="300"> \</p>
 
+## Konu: Kamera ve Galeri Kullanımı
 
-## Konu: Camera Permissions
+Kamera veya fotoğraf arşivi gibi kişisel kaynaklara erişirken kullanıcı gizliliğini gözetmek gerekir. iOS, kamera erişimini izin durumlarıyla yönetir ve izin açıklamalarını uygulamanın `Info.plist` yapılandırmasından alır.
 
-iOS uygulamalarının kamera, mikrofon ve konum gibi cihaz kaynaklarına erişebilmesi için kullanıcıdan izin alması gerekir.
+Bu uygulamada kullanıcı ana ekrandaki **Kamera Aç** veya **Galeri Aç** butonuna basarak ilgili sistem arayüzünü açar.
 
-Bu izinler, kullanıcı gizliliğini korumak amacıyla işletim sistemi tarafından yönetilir. Uygulama, ilgili kaynağa erişmeden önce mevcut izin durumunu kontrol etmeli ve gerekli durumlarda kullanıcıdan izin istemelidir.
+### Kamera İzin Durumunu Kontrol Etme
 
-### AVCaptureDevice ve Authorization Status
+AVFoundation içindeki `AVCaptureDevice`, kamera ve mikrofon gibi medya yakalama kaynaklarının izin durumlarını kontrol etmek için kullanılır.
 
-AVFoundation framework'ü içerisinde bulunan `AVCaptureDevice`, kamera ve mikrofon gibi medya yakalama cihazlarına erişim ve bu cihazların yetkilendirme durumlarını kontrol etmek için kullanılır.
+Uygulama kamera durumunu şu şekilde alır:
 
 ```swift
 let status = AVCaptureDevice.authorizationStatus(for: .video)
 ```
 
-`authorizationStatus(for:)` metodu, belirtilen medya türü için uygulamanın mevcut izin durumunu döndürür.
+Kamera için `.video` medya türü kullanılır. İzin durumu `AVAuthorizationStatus` değerlerinden biri olabilir:
 
-Kamera erişimi için `.video` medya türü kullanılır.
+| Durum            | Açıklama                                                    |
+| ---------------- | ----------------------------------------------------------- |
+| `.notDetermined` | Kullanıcı henüz izin isteğine yanıt vermemiştir.            |
+| `.restricted`    | Sistem kısıtlamaları nedeniyle kamera erişimi kullanılamaz. |
+| `.denied`        | Kullanıcı kamera erişimini reddetmiştir.                    |
+| `.authorized`    | Kullanıcı kamera erişimine izin vermiştir.                  |
 
-Dört temel izin durumu bulunur:
+Uygulama kamera butonuna basıldığında bu durumu kontrol eder. İzin verilmişse veya henüz karara bağlanmamışsa kamera arayüzünü açmayı dener. Erişim kısıtlıysa ya da reddedilmişse kullanıcıya bilgi veren bir uyarı gösterir.
 
-| Status | Açıklama |
-| --- | --- |
-| `.notDetermined` | Kullanıcı henüz izin isteğine yanıt vermemiştir. |
-| `.restricted` | Sistem kısıtlamaları nedeniyle kamera erişimi mümkün değildir. |
-| `.denied` | Kullanıcı kamera erişimini reddetmiştir. |
-| `.authorized` | Kullanıcı kamera erişimine izin vermiştir. |
+### Kamera ve Fotoğraf Arşivi Kullanım Açıklamaları
 
-### İzin Durumuna Göre İşlem Yapılması
+Uygulama, kamera ve fotoğraf arşivi kullanım açıklamalarını Xcode proje ayarlarında tanımlar. Xcode bu değerleri oluşturulan uygulamanın `Info.plist` dosyasına ekler.
 
-İzin durumuna göre uygulamanın farklı davranışlar sergilemesi gerekir.
+Kullanılan anahtarlar:
 
-- **notDetermined:** Kullanıcı henüz karar vermemiştir. Kamera erişimi başlatıldığında sistem izin isteğini gösterebilir.
-- **restricted:** Kamera erişimi sistem tarafından kısıtlanmıştır.
-- **denied:** Kullanıcı daha önce kamera erişimini reddetmiştir. Kullanıcıya uygulama ayarlarından izni açabileceği bildirilir.
-- **authorized:** Kamera erişimine izin verilmiştir ve kamera arayüzü açılabilir.
+| `Info.plist` anahtarı            | Kullanım amacı                                             |
+| -------------------------------- | ---------------------------------------------------------- |
+| `NSCameraUsageDescription`       | Kameraya neden erişileceğini kullanıcıya açıklar.          |
+| `NSPhotoLibraryUsageDescription` | Fotoğraf arşivine neden erişileceğini kullanıcıya açıklar. |
 
-İzin durumlarını kontrol etmek için `switch` yapısı kullanılabilir.
-
-### NSCameraUsageDescription
-
-iOS uygulamalarının kamera erişimi için `Info.plist` dosyasında `NSCameraUsageDescription` anahtarının tanımlanması gerekir.
-
-Bu anahtar, sistemin kullanıcıya göstereceği kamera erişim açıklamasını içerir.
-
-Örnek:
+Örnek açıklamalar:
 
 ```xml
 <key>NSCameraUsageDescription</key>
 <string>Kamera erişimine izin vermelisiniz</string>
+<key>NSPhotoLibraryUsageDescription</key>
+<string>Galeri erişimine izin vermelisiniz</string>
 ```
 
-Bu açıklama, sistemin kamera erişimi için izin istediği sırada kullanıcıya gösterilir.
+Bu açıklamalar uygulamanın ne için erişim istediğini açık ve anlaşılır biçimde belirtmelidir. Gerekli kullanım açıklaması olmadan korumalı bir kaynağa erişmeye çalışmak uygulamanın çalışmasını engelleyebilir.
 
-### UIImagePickerController
+### UIImagePickerController ile Kamera Açma
 
-UIKit içerisinde bulunan `UIImagePickerController`, cihazın kamerasını kullanarak fotoğraf çekmek veya medya kütüphanesinden görsel seçmek için kullanılan sistem arayüzüdür.
+UIKit içindeki `UIImagePickerController`, fotoğraf çekmek veya medya arşivinden görsel seçmek için sistem arayüzü sunar.
 
-Kamera üzerinden fotoğraf çekmek için `sourceType` özelliği `.camera` olarak ayarlanır.
+Uygulama kamera kaynağının cihazda kullanılabilir olup olmadığını kontrol eder ve kullanılabiliyorsa picker’ı kamera modunda açar:
 
 ```swift
-let imagePicker = UIImagePickerController()
-imagePicker.delegate = self
-imagePicker.sourceType = .camera
-
-present(imagePicker, animated: true)
+func openCamera() {
+    if UIImagePickerController.isSourceTypeAvailable(.camera) {
+        let imagePicker = UIImagePickerController()
+        imagePicker.delegate = self
+        imagePicker.sourceType = .camera
+        present(imagePicker, animated: true)
+    }
+}
 ```
 
-`UIImagePickerControllerDelegate` protokolü, kullanıcının seçtiği veya çektiği görselin uygulamaya aktarılmasını sağlar.
+Kamera erişimi için `AVCaptureDevice.authorizationStatus(for: .video)` ile mevcut durum kontrol edilir. Kamera arayüzü açıldığında, ilk kullanımda sistem kullanıcıdan izin isteyebilir.
 
-Fotoğraf çekildiğinde `imagePickerController(_:didFinishPickingMediaWithInfo:)` metodu çağrılır.
+### Fotoğraf Arşivinden Görsel Seçme
+
+**Galeri Aç** butonu, `UIImagePickerController` nesnesini `.photoLibrary` kaynağıyla açar:
+
+```swift
+func openGallery() {
+    let imagePicker = UIImagePickerController()
+    imagePicker.delegate = self
+    imagePicker.sourceType = .photoLibrary
+    present(imagePicker, animated: true)
+}
+```
+
+Kullanıcı sistem arayüzünden bir görsel seçtiğinde picker sonucu delegate metoduna iletir. Seçilen görsel `UIImageView` bileşeninde gösterilir.
+
+### Seçilen Görseli Ekranda Gösterme
+
+View controller, picker’dan dönen görseli `UIImagePickerControllerDelegate` aracılığıyla alır:
 
 ```swift
 func imagePickerController(
     _ picker: UIImagePickerController,
     didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey: Any]
 ) {
-    let image = info[.originalImage] as! UIImage
-    backgroundImageView.image = image
+    if let image = info[.originalImage] as? UIImage {
+        selectedImageView.image = image
+    }
 
     dismiss(animated: true)
 }
 ```
 
-Bu örnekte çekilen fotoğraf, `UIImageView` bileşeninin görseli olarak atanır.
+Bu metotta `.originalImage` anahtarıyla alınan görsel, ekrandaki `selectedImageView` bileşenine atanır ve picker kapatılır.
 
-### Uygulama Ayarlarına Yönlendirme
+### Kamera Erişimi Reddedildiğinde
 
-Kullanıcı kamera erişimini reddettiğinde uygulama, sistem izin penceresini doğrudan tekrar gösteremez.
+Kullanıcı kamera erişimini daha önce reddetmişse uygulama kendi içinden sistem izin penceresini yeniden gösteremez. Bu durumda uygulama, erişimin Ayarlar üzerinden açılması gerektiğini belirten bir uyarı gösterir.
 
-Bu durumda kullanıcı bilgilendirilebilir ve uygulama ayarlarına yönlendirilebilir.
-
-`UIApplication.openSettingsURLString`, uygulamanın kendi ayarlar sayfasına erişmek için kullanılan URL değeridir.
+Uyarıdaki **Ayarlar** seçeneği uygulamanın kendi ayarlar sayfasını açar:
 
 ```swift
-guard let settingsURL = URL(
-    string: UIApplication.openSettingsURLString
-) else { return }
+guard let settingsURL = URL(string: UIApplication.openSettingsURLString) else {
+    return
+}
 
 UIApplication.shared.open(settingsURL)
 ```
 
-Kullanıcı ayarlar ekranından kamera erişimini yeniden etkinleştirebilir.
+Kullanıcı kamera erişimini cihaz ayarlarından değiştirebilir.
+
+### Güncel Fotoğraf Seçici Yaklaşımı
+
+Bu uygulama öğrenme amacıyla UIKit’in `UIImagePickerController` bileşenini kullanır. Apple, yalnızca fotoğraf veya video seçmeye ihtiyaç duyan yeni uygulamalarda daha güncel ve gizlilik odaklı `PHPickerViewController` yaklaşımını önerir. Sistem tarafından yönetilen bu seçici, uygulamanın kullanıcının tüm fotoğraf arşivine erişmesini gerektirmeden seçilen öğeleri uygulamaya iletebilir.
+
+Kamera arayüzünü açmak için `UIImagePickerController` bu projede kullanılmaya devam eder; fotoğraf arşivi seçimi içinse yeni projelerde `PHPickerViewController` değerlendirilmelidir.
 
 ## Uygulamanın Çalışma Akışı
 
-1. Kullanıcı **Kamera Aç** butonuna basar.
-2. Uygulama, `AVCaptureDevice.authorizationStatus(for: .video)` ile kamera izin durumunu kontrol eder.
-3. İzin durumuna göre kamera erişimi başlatılır veya kullanıcı bilgilendirilir.
-4. Kamera erişimi reddedilmişse kullanıcıya Ayarlar seçeneği sunulur.
-5. Kullanıcı fotoğraf çektiğinde görsel `UIImagePickerControllerDelegate` üzerinden alınır.
-6. Çekilen fotoğraf, ekrandaki `UIImageView` bileşenine atanır.
+1. Kullanıcı ana ekrandan **Kamera Aç** veya **Galeri Aç** seçeneğine dokunur.
+2. **Kamera Aç** seçildiğinde uygulama, `AVCaptureDevice.authorizationStatus(for: .video)` ile kamera iznini kontrol eder.
+3. Kamera kullanılabilir ve erişim uygunsa kamera arayüzü açılır; izin reddedilmiş veya kısıtlanmışsa kullanıcı bilgilendirilir.
+4. **Galeri Aç** seçildiğinde fotoğraf arşivi seçicisi açılır.
+5. Kullanıcı fotoğraf çektiğinde veya bir görsel seçtiğinde sonuç delegate metoduna iletilir.
+6. Görsel ekrandaki `UIImageView` bileşeninde gösterilir.
 
 ## Kullanılan Teknolojiler
 
 - Swift
 - UIKit
 - AVFoundation
-- UIImagePickerController
+- `UIImagePickerController`
 - Xcode
 - Interface Builder (Storyboard)
 
 ## Öğrenilenler
 
-- iOS gizlilik ve izin yönetimi
-- AVCaptureDevice ile kamera izin durumlarını kontrol etme
-- AVAuthorizationStatus değerleri
-- Info.plist içerisinde kullanım açıklaması tanımlama
-- UIImagePickerController ile kamera erişimi
-- UIImagePickerControllerDelegate kullanımı
-- UIApplication üzerinden uygulama ayarlarına yönlendirme
-- Kameradan alınan görseli UIImageView içerisinde görüntüleme
+- iOS’ta kamera izin durumlarını kontrol etme
+- `AVCaptureDevice` ve `AVAuthorizationStatus` kullanımı
+- Kamera ve fotoğraf arşivi için gizlilik açıklamalarını yapılandırma
+- `UIImagePickerController` ile kamera arayüzünü açma
+- Fotoğraf arşivinden görsel seçme
+- `UIImagePickerControllerDelegate` ile seçilen görseli alma
+- `UIImageView` üzerinde görsel gösterme
+- Kamera erişimi reddedildiğinde kullanıcıyı uygulama ayarlarına yönlendirme
+- `UIImagePickerController` ile `PHPickerViewController` arasındaki güncel kullanım farkı
+
+## Kaynaklar
+
+- [Kamera ve medya yakalama için izin isteme](https://developer.apple.com/documentation/avfoundation/requesting-authorization-to-capture-and-save-media)
+- [`AVCaptureDevice` API referansı](https://developer.apple.com/documentation/avfoundation/avcapturedevice)
+- [`AVAuthorizationStatus` API referansı](https://developer.apple.com/documentation/avfoundation/avauthorizationstatus)
+- [`UIImagePickerController` API referansı](https://developer.apple.com/documentation/uikit/uiimagepickercontroller)
+- [Fotoğraflar uygulamasında gizliliği iyileştirme](https://developer.apple.com/documentation/photokit/delivering-an-enhanced-privacy-experience-in-your-photos-app)

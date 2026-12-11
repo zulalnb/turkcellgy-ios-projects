@@ -131,3 +131,12 @@ Koddan silinen IBOutlet veya IBAction bağlantıları Storyboard üzerinden de k
 - UILabel özelliklerini kod üzerinden değiştirme
 - Weak ve Strong referansların temel mantığı
 - ARC ile bellek yönetimi
+
+## Kaynaklar
+
+- [View Controller ile görünümleri yönetme | Apple Developer](https://developer.apple.com/documentation/uikit/displaying-and-managing-views-with-a-view-controller) — View Controller, Storyboard ve Outlet bağlantıları
+- [UIControl API referansı | Apple Developer](https://developer.apple.com/documentation/uikit/uicontrol) — Kontrollerin olayları ve Action bağlantıları
+- [Kontrol olaylarına Target-Action ile yanıt verme | Apple Developer](https://developer.apple.com/documentation/uikit/responding-to-control-based-events-using-target-action) — Kullanıcı etkileşimlerinin Action metotlarına bağlanması
+- [`UILabel` API referansı | Apple Developer](https://developer.apple.com/documentation/uikit/uilabel) — Label metni ve görünüm özellikleri
+- [`UIButton` API referansı | Apple Developer](https://developer.apple.com/documentation/uikit/uibutton) — Buton yapılandırması ve arayüz olayları
+- [Swift’te Otomatik Referans Sayımı (ARC) | The Swift Programming Language](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/automaticreferencecounting/) — Strong ve weak referanslar

@@ -439,3 +439,12 @@ Bu proje, Collection View ve özel Flow Layout kullanımını göstermek amacıy
 Ürün verileri uygulama içerisinde statik olarak oluşturulmaktadır. Herhangi bir API bağlantısı veya kalıcı veri depolama işlemi bulunmamaktadır.
 
 Ayrıca `Product` modelindeki özellikler Optional olarak tanımlanmıştır. Hücre yapılandırılırken fiyat ve görsel adında force unwrap (`!`) kullanıldığı için bu değerlerin her ürün için tanımlanmış olması gerekir. Daha güvenli bir uygulamada eksik değerler için varsayılan değerler veya güvenli Optional kontrolleri tercih edilebilir.
+
+## Kaynaklar
+
+- [`UICollectionView` API referansı | Apple Developer](https://developer.apple.com/documentation/uikit/uicollectionview) — Koleksiyon görünümü, hücre kaydı ve yeniden kullanım
+- [`UICollectionViewDataSource` API referansı | Apple Developer](https://developer.apple.com/documentation/uikit/uicollectionviewdatasource) — Öğeleri sayma ve hücreleri yapılandırma
+- [`UICollectionViewDelegate` API referansı | Apple Developer](https://developer.apple.com/documentation/uikit/uicollectionviewdelegate) — Koleksiyon görünümü etkileşimleri
+- [`UICollectionViewCell` API referansı | Apple Developer](https://developer.apple.com/documentation/uikit/uicollectionviewcell) — Özel koleksiyon hücreleri
+- [`UICollectionViewFlowLayout` API referansı | Apple Developer](https://developer.apple.com/documentation/uikit/uicollectionviewflowlayout) — Grid düzeni, hücre boyutları ve aralıklar
+- [Koleksiyon görünümü düzenlerini özelleştirme | Apple Developer](https://developer.apple.com/documentation/uikit/customizing-collection-view-layouts) — `UICollectionViewFlowLayout` alt sınıfı ve dinamik hücre boyutları örneği

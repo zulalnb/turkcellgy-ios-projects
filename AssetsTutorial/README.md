@@ -88,3 +88,12 @@ Arayüzde `background_tree` görseli tam ekran arka plan olarak, `profile` görs
 - Görsellerin farklı ekran ölçekleri için tanımlanması
 - Asset'lerin Storyboard üzerinden UIImageView bileşenlerinde kullanılması
 - Asset isimleri üzerinden görsellere erişme
+
+## Kaynaklar
+
+- [Asset Catalog ile kaynakları yönetme | Apple Developer](https://developer.apple.com/documentation/xcode/managing-assets-with-asset-catalogs) — Image Set ve Color Set kaynaklarını düzenleme
+- [Xcode projesine görsel ekleme | Apple Developer](https://developer.apple.com/documentation/xcode/adding-images-to-your-xcode-project) — Görsel setleri ve 1x, 2x, 3x ölçekleri
+- [`UIImage(named:)` API referansı | Apple Developer](https://developer.apple.com/documentation/uikit/uiimage/init%28named%3A%29) — Asset Catalog’daki görseli adıyla yükleme
+- [`UIImageView` API referansı | Apple Developer](https://developer.apple.com/documentation/uikit/uiimageview) — Görselleri arayüzde görüntüleme
+- [Uygulamanın renk şemasını belirleme | Apple Developer](https://developer.apple.com/documentation/xcode/specifying-your-apps-color-scheme) — Asset Catalog üzerinden vurgu rengi ve görünüm varyasyonları tanımlama
+- [Arayüzde Koyu Mod desteği | Apple Developer](https://developer.apple.com/documentation/uikit/supporting-dark-mode-in-your-interface) — Açık ve koyu görünüm için renk ve görsel kullanımı

@@ -91,3 +91,11 @@ Hesap makinesi arayüzü aşağıdaki bileşenlerden oluşur:
 - Orantılı genişlik ve yükseklik tanımlama
 - Safe Area kullanımı
 - Storyboard üzerinden karmaşık arayüz düzenleri oluşturma
+
+## Kaynaklar
+
+- [UIKit’te View Layout | Apple Developer](https://developer.apple.com/documentation/uikit/view-layout) — Auto Layout ve görünümler arasındaki boyut/konum ilişkileri
+- [Auto Layout Guide: Interface Builder’da constraint kullanımı | Apple Developer](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/AutolayoutPG/WorkingwithConstraintsinInterfaceBuidler.html) — Storyboard üzerinde constraint oluşturma ve düzenleme
+- [Safe Area’ya göre içerik yerleştirme | Apple Developer](https://developer.apple.com/documentation/uikit/positioning-content-relative-to-the-safe-area) — Arayüzü sistem çubukları ve ekran kesiklerinden uzak konumlandırma
+- [`UIButton` API referansı | Apple Developer](https://developer.apple.com/documentation/uikit/uibutton) — Hesap makinesi tuşlarını oluşturma ve yapılandırma
+- [Layout | Apple Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/layout) — Farklı ekran boyutlarına uyumlu arayüz düzenleri

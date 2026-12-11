@@ -141,3 +141,10 @@ ThemeUserDefaults/
 - `string(forKey:)` ile veri okuma
 - Varsayılan değer belirleme
 - Kullanıcı tercihlerinin uygulama açılışları arasında korunması
+
+## Kaynaklar
+
+- [`UserDefaults` API referansı | Apple Developer](https://developer.apple.com/documentation/foundation/userdefaults) — Uygulama tercihlerini key-value biçiminde saklama
+- [`UserDefaults.standard` API referansı | Apple Developer](https://developer.apple.com/documentation/foundation/userdefaults/standard) — Varsayılan `UserDefaults` deposuna erişme
+- [`UIView.backgroundColor` API referansı | Apple Developer](https://developer.apple.com/documentation/uikit/uiview/backgroundcolor) — Görünümün arka plan rengini değiştirme
+- [Arayüzde Koyu Mod desteği | Apple Developer](https://developer.apple.com/documentation/uikit/supporting-dark-mode-in-your-interface) — iOS’in açık ve koyu görünüm desteği

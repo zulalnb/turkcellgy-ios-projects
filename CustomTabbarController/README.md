@@ -81,3 +81,10 @@ Sekmelerin seçili ve seçili olmayan durumları için ayrı görsel varlıklar 
 - `selectedIndex` ile view controller'lar arasında geçiş yapma
 - Button `tag` değerleriyle sekme seçimini yönetme
 - Aktif ve pasif durumlar için farklı ikon ve renkler kullanma
+
+## Kaynaklar
+
+- [`UITabBarController` API referansı](https://developer.apple.com/documentation/uikit/uitabbarcontroller) — Sekmeler ve ilişkili view controller’lar
+- [`selectedIndex` API referansı](https://developer.apple.com/documentation/uikit/uitabbarcontroller/selectedindex) — Seçili sekmeye karşılık gelen view controller’ı belirleme
+- [`NSLayoutAnchor` API referansı](https://developer.apple.com/documentation/uikit/nslayoutanchor) — Auto Layout kısıtlarını kodla tanımlama
+- [Sekme çubukları için İnsan Arayüzü Rehberi](https://developer.apple.com/design/human-interface-guidelines/tab-bars) — Sekme çubuğu tasarımı ve kullanım önerileri

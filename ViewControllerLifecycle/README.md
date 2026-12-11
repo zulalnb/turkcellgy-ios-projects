@@ -120,3 +120,11 @@ Bu davranış, `viewDidLoad()` ile ekranın her yeniden görüntülenmesi sıras
 - `viewDidLoad()` ile `viewDidAppear()` arasındaki farkı gözlemleme
 - Ekrana geri dönüldüğünde View Controller'ın yeniden yüklenip yüklenmediğini anlama
 - Xcode Console üzerinden yaşam döngüsü olaylarını takip etme
+
+## Kaynaklar
+
+- [`UIViewController` API referansı | Apple Developer](https://developer.apple.com/documentation/uikit/uiviewcontroller) — `viewDidLoad`, `viewWillAppear` ve diğer View Controller yaşam döngüsü metotları
+- [View Controller’ları gösterme ve gizleme | Apple Developer](https://developer.apple.com/documentation/uikit/showing-and-hiding-view-controllers) — Storyboard segue ile ekran geçişleri ve sunulan ekranları kapatma
+- [`dismiss(animated:completion:)` API referansı | Apple Developer](https://developer.apple.com/documentation/uikit/uiviewcontroller/dismiss%28animated%3Acompletion%3A%29) — Modal olarak sunulan View Controller’ı kapatma
+- [Swift’te başlatma (Initialization) | The Swift Programming Language](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/initialization/)
+- [Swift’te sonlandırma (Deinitialization) | The Swift Programming Language](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/deinitialization/)

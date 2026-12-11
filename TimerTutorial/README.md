@@ -156,3 +156,12 @@ var runCount = 0
 - Block-based Timer yaklaşımını tanımak.
 - `invalidate()` ile zamanlayıcıyı durdurmak.
 - Timer tetiklenmelerini bir sayaç üzerinden takip etmek.
+
+## Kaynaklar
+
+- [`Timer` API referansı | Apple Developer](https://developer.apple.com/documentation/foundation/timer) — Zamanlayıcı oluşturma ve kullanma
+- [`scheduledTimer(timeInterval:target:selector:userInfo:repeats:)` API referansı | Apple Developer](https://developer.apple.com/documentation/foundation/timer/scheduledtimer%28timeinterval%3Atarget%3Aselector%3Auserinfo%3Arepeats%3A%29) — Selector tabanlı zamanlayıcı oluşturma
+- [`scheduledTimer(withTimeInterval:repeats:block:)` API referansı | Apple Developer](https://developer.apple.com/documentation/foundation/timer/scheduledtimer%28withtimeinterval%3Arepeats%3Ablock%3A%29) — Closure tabanlı zamanlayıcı oluşturma
+- [`invalidate()` API referansı | Apple Developer](https://developer.apple.com/documentation/foundation/timer/invalidate%28%29) — Zamanlayıcıyı durdurma
+- [`RunLoop` API referansı | Apple Developer](https://developer.apple.com/documentation/foundation/runloop) — Zamanlayıcıların çalıştığı olay döngüsü
+- [Swift’te Objective-C Runtime özelliklerini kullanma | Apple Developer](https://developer.apple.com/documentation/swift/using-objective-c-runtime-features-in-swift) — `Selector`, `#selector` ve `@objc`

@@ -70,3 +70,10 @@ Bu sayede aynı Storyboard yapısı korunurken farklı dillerde farklı metinler
 - Base Localization yapısını anlama.
 - `.lproj` klasörlerinin ve `.strings` dosyalarının kullanımını öğrenme.
 - Storyboard üzerindeki arayüz metinlerini farklı dillere uyarlama.
+
+## Kaynaklar
+
+- [Xcode’da dil ve bölge desteği ekleme](https://developer.apple.com/documentation/xcode/adding-support-for-languages-and-regions) — Projeye dil yerelleştirmeleri ekleme ve Storyboard kaynaklarını yerelleştirme
+- [Xcode’da yerelleştirmeye genel bakış](https://developer.apple.com/documentation/xcode/localization) — Uygulama metinlerini ve kaynaklarını farklı dillere uyarlama
+- [String Catalog ile metinleri yerelleştirme](https://developer.apple.com/documentation/xcode/localizing-and-varying-text-with-a-string-catalog) — Xcode’un güncel çeviri kataloğu yaklaşımı
+- [Uygulama yerelleştirmelerini test etme](https://developer.apple.com/documentation/xcode/testing-localizations-when-running-your-app) — Farklı dil ve bölgelerde uygulamayı sınama

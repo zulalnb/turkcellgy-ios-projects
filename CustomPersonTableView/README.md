@@ -295,3 +295,11 @@ CustomPersonTableView/
 - Model verilerini tablo hücrelerine aktarma
 - IndexPath kullanımı
 - UITableView hücrelerinin yeniden kullanımı
+
+## Kaynaklar
+
+- [`UITableView` API referansı](https://developer.apple.com/documentation/uikit/uitableview) — Tablo görünümü ve özel hücreler
+- [`UITableViewDataSource` API referansı](https://developer.apple.com/documentation/uikit/uitableviewdatasource) — Satır sayısını ve hücre içeriğini sağlama
+- [`UITableViewCell` API referansı](https://developer.apple.com/documentation/uikit/uitableviewcell) — Özel ve yeniden kullanılabilir hücreler
+- [`UINib` API referansı](https://developer.apple.com/documentation/uikit/uinib) — XIB/NIB dosyalarını yükleme ve örnekleme
+- [Tablo hücrelerini yapılandırma](https://developer.apple.com/documentation/uikit/configuring-the-cells-for-your-table) — Hücre tanımlayıcıları ve hücreleri yeniden kullanma

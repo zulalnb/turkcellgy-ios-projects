@@ -4,7 +4,13 @@ Bu proje, iOS uygulamalarında internet tabanlı işlemlerin nasıl gerçekleşt
 
 Uygulamada, HTTP isteklerini gerçekleştirmek için iki farklı yaklaşım kullanılır: Apple'ın yerleşik networking API'si olan **URLSession** ve üçüncü taraf networking kütüphanesi **Alamofire**.
 
-Her iki yöntemle de GET, POST, PUT ve DELETE HTTP metotları kullanılarak temel CRUD işlemleri gerçekleştirilir.
+Her iki yöntemle de GET, POST, PUT ve DELETE HTTP metotları kullanılarak temel CRUD işlemleri gerçekleştirilir. Tek bir kaydı veya kayıt listesini getirme istekleri de uygulama üzerinden denenebilir.
+
+## Ekran Görüntüsü
+
+<p align="center">
+  <img src="./screenshots/home.png" alt="Networking Basics uygulama arayüzü" width="300" />
+</p>
 
 ## İnternet Tabanlı İşlemler
 
@@ -244,10 +250,11 @@ Bu projede:
 1. Öncelikle ağ hatası kontrol edilir.
 2. `HTTPURLResponse` üzerinden HTTP durum kodu alınır.
 3. Durum kodunun `200...299` aralığında olup olmadığı kontrol edilir.
-4. Yanıt verisi UTF-8 String formatına dönüştürülerek Console'a yazdırılır.
-5. `resume()` çağrısıyla oluşturulan Data Task başlatılır.
+4. Yanıt verisi JSON ise Foundation'ın `JSONSerialization` yapısıyla biçimlendirilir.
+5. Yanıt veya hata bilgisi ekrandaki sonuç kartında ve Console'da gösterilir.
+6. `resume()` çağrısıyla oluşturulan Data Task başlatılır.
 
-URLSession'ın completion handler'ı asenkron olarak çalışır. Bu projede yanıtlar yalnızca Console'a yazdırıldığı için UI thread'e geçiş yapılmaz.
+URLSession'ın completion handler'ı asenkron olarak çalışır. Arayüz güncellemeleri ana kuyruğa aktarılır. İstek iptal edildiyse bu durum da kullanıcıya gösterilir.
 
 ## Alamofire
 
@@ -261,18 +268,23 @@ Bu projede:
 - `HTTPMethod` kullanılarak GET, POST, PUT ve DELETE metotları belirlenir.
 - `JSONEncoding.default` ile gönderilecek parametreler JSON formatında kodlanır.
 - `validate()` ile HTTP yanıtının başarılı olup olmadığı kontrol edilir.
-- `responseString` ile yanıt içeriği String olarak alınır.
+- `responseData` ile yanıt verisi alınır.
+- Yanıt verisi SwiftyJSON kullanılarak biçimlendirilir.
 - `response.result` üzerinden başarılı ve başarısız sonuçlar ayrıştırılır.
 
-## Uygulama Arayüzü
+## Projede URLSession ve Alamofire Kullanımı
 
-Uygulama, URLSession ve Alamofire kullanılarak gerçekleştirilen HTTP işlemlerini aynı ekranda karşılaştırmalı olarak sunar.
+Uygulamada iki yöntemle aynı JSONPlaceholder işlemleri gerçekleştirilir:
 
-Her iki yöntem için GET, POST, PUT ve DELETE işlemlerini başlatan ayrı butonlar bulunur.
+| İşlem | HTTP Method | Endpoint |
+| --- | --- | --- |
+| Tek bir kaydı getirme | GET | `/posts/1` |
+| Kayıt listesini getirme | GET | `/posts` |
+| Kayıt oluşturma | POST | `/posts` |
+| Kaydı güncelleme | PUT | `/posts/1` |
+| Kaydı silme | DELETE | `/posts/1` |
 
-<p align="center">
-  <img src="./screenshots/home.png" alt="Networking Basics uygulama arayüzü" width="300" />
-</p>
+URLSession istekleri `URLRequest` ve `URLSessionDataTask` ile oluşturulur. Alamofire istekleri `AF.request()` üzerinden gönderilir. URLSession yanıtları Foundation `JSONSerialization`, Alamofire yanıtları SwiftyJSON kullanılarak biçimlendirilir.
 
 ## API Endpoint
 
@@ -283,15 +295,6 @@ Her iki yöntem için GET, POST, PUT ve DELETE işlemlerini başlatan ayrı buto
 ```text
 https://jsonplaceholder.typicode.com/posts
 ```
-
-Kullanılan endpoint'ler:
-
-| HTTP Method | Endpoint | İşlem |
-| --- | --- | --- |
-| GET | `/posts` | Kayıtları listeleme |
-| POST | `/posts` | Yeni kayıt oluşturma |
-| PUT | `/posts/1` | Kaydı güncelleme |
-| DELETE | `/posts/1` | Kaydı silme |
 
 ### Önemli: JSONPlaceholder Kalıcı Veri Saklamaz
 
@@ -308,6 +311,14 @@ Dolayısıyla:
 
 Bu nedenle servis, gerçek veri yönetimi için değil, HTTP isteklerinin çalışma mantığını öğrenmek için kullanılır.
 
+## Uygulama Akışı
+
+1. Kullanıcı URLSession veya Alamofire bölümünden bir işlem seçer.
+2. İstek gönderilirken yüklenme durumu ekranda gösterilir.
+3. Yanıtın HTTP durum kodu ve olası hata durumu kontrol edilir.
+4. Yanıt JSON ise ilgili yöntemle biçimlendirilip ekranda gösterilir.
+5. Yeni bir istek başladığında önceki istek iptal edilir. Uygulama arka plana geçtiğinde devam eden istek de iptal edilir.
+
 ## Kullanılan Teknolojiler
 
 - Swift
@@ -315,6 +326,7 @@ Bu nedenle servis, gerçek veri yönetimi için değil, HTTP isteklerinin çalı
 - Foundation
 - URLSession
 - Alamofire
+- SwiftyJSON
 - HTTP Methods
 - REST API
 - JSON
@@ -337,11 +349,15 @@ Bu nedenle servis, gerçek veri yönetimi için değil, HTTP isteklerinin çalı
 - JSON verilerini gönderme ve yanıtları işleme
 - HTTP durum kodları ve hata yönetimi
 
-## Referanslar
+## Kaynaklar
 
 - [Apple Developer – URLSession](https://developer.apple.com/documentation/foundation/urlsession)
 - [Apple Developer – URLRequest](https://developer.apple.com/documentation/foundation/urlrequest)
+- [Apple Developer – URLSessionDataTask](https://developer.apple.com/documentation/foundation/urlsession/datatask%28with%3Acompletionhandler%3A%29-e6xv)
+- [Apple Developer – JSONSerialization](https://developer.apple.com/documentation/foundation/jsonserialization)
 - [Apple Developer – NWPathMonitor](https://developer.apple.com/documentation/network/nwpathmonitor)
 - [Apple Developer – App Transport Security](https://developer.apple.com/documentation/bundleresources/information-property-list/nsapptransportsecurity)
+- [Alamofire Kullanım Kılavuzu](https://github.com/Alamofire/Alamofire/blob/master/Documentation/Usage.md)
 - [Alamofire – GitHub](https://github.com/Alamofire/Alamofire)
+- [SwiftyJSON – GitHub](https://github.com/SwiftyJSON/SwiftyJSON)
 - [JSONPlaceholder – Guide](https://github.com/typicode/jsonplaceholder)

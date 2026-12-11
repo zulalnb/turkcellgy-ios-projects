@@ -95,3 +95,11 @@ Segue türleri, uygulamadaki ekranlar arasında farklı sunum ve geçiş biçiml
 - **Present Modally:** Mevcut ekranın üzerinde yeni ekran sunulması
 - **Popover Presentation:** Küçük bir pencere içerisinde içerik gösterilmesi
 - **Custom:** Özel geçiş ve animasyon davranışlarının oluşturulması
+
+## Kaynaklar
+
+- [View controller’ları gösterme ve gizleme | Apple Developer](https://developer.apple.com/documentation/uikit/showing-and-hiding-view-controllers)
+- [`UIStoryboardSegue` API referansı | Apple Developer](https://developer.apple.com/documentation/uikit/uistoryboardsegue)
+- [Segue sunum davranışını özelleştirme | Apple Developer](https://developer.apple.com/documentation/uikit/customizing-the-behavior-of-segue-based-presentations)
+- [`UISplitViewController` API referansı | Apple Developer](https://developer.apple.com/documentation/uikit/uisplitviewcontroller)
+- [`UIPopoverPresentationController` API referansı | Apple Developer](https://developer.apple.com/documentation/uikit/uipopoverpresentationcontroller)

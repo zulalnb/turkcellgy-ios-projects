@@ -512,3 +512,12 @@ Mevcut uygulamada 105 makale `viewDidLoad()` içerisinde oluşturulmaktadır. Do
 Ayrıca hücreler XIB üzerinden her çağrıda yeniden yüklenmektedir. Büyük veri listelerinde hücre yeniden kullanımını sağlayan `dequeueReusableCell` yaklaşımı tercih edilmelidir.
 
 Gerçek bir API entegrasyonunda ise sayfa numarası veya `offset/limit` gibi parametrelerle yalnızca ihtiyaç duyulan verilerin sunucudan istenmesi daha uygun olacaktır.
+
+## Kaynaklar
+
+- [`UITableView` API referansı | Apple Developer](https://developer.apple.com/documentation/uikit/uitableview) — Makaleleri satırlar halinde görüntüleme
+- [`UITableViewDataSource` API referansı | Apple Developer](https://developer.apple.com/documentation/uikit/uitableviewdatasource) — Satır sayısını ve hücre içeriğini sağlama
+- [`UITableViewDelegate` API referansı | Apple Developer](https://developer.apple.com/documentation/uikit/uitableviewdelegate) — Tablo görünümü davranışları
+- [`UISearchBar` API referansı | Apple Developer](https://developer.apple.com/documentation/uikit/uisearchbar) — Arama alanı
+- [`UISearchBarDelegate` API referansı | Apple Developer](https://developer.apple.com/documentation/uikit/uisearchbardelegate) — Arama metni değiştiğinde filtreleme yapma
+- [`scrollViewDidScroll(_:)` API referansı | Apple Developer](https://developer.apple.com/documentation/uikit/uiscrollviewdelegate/scrollviewdidscroll%28_%3A%29) — Kaydırma konumunu izleyerek sonraki içerikleri yükleme

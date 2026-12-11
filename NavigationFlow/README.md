@@ -125,3 +125,9 @@ Navigation bar gizlendiği için geri dönüş işlemi sistemin standart navigat
 - `performSegue(withIdentifier:sender:)` kullanımı
 - `popViewController(animated:)` ile önceki ekrana dönülmesi
 - Navigation bar'ın programatik olarak gizlenmesi ve gösterilmesi
+
+## Kaynaklar
+
+- [`UINavigationController` API referansı | Apple Developer](https://developer.apple.com/documentation/uikit/uinavigationcontroller) — Navigation stack, push/pop geçişleri ve navigation bar yönetimi
+- [`UIViewController` API referansı | Apple Developer](https://developer.apple.com/documentation/uikit/uiviewcontroller) — View Controller’lar ve segue işlemleri
+- [`performSegue(withIdentifier:sender:)` API referansı | Apple Developer](https://developer.apple.com/documentation/uikit/uiviewcontroller/performsegue%28withidentifier%3Asender%3A%29) — Storyboard’da tanımlanan segue’yi kodla başlatma

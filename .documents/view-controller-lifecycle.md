@@ -148,7 +148,7 @@ Bu metotları doğru kullanmak:
 
 sağlar.
 
-## References
+## Kaynaklar
 
 - [UIViewController – Apple Developer Documentation](https://developer.apple.com/documentation/uikit/uiviewcontroller)
 - [viewDidLoad() – Apple Developer Documentation](https://developer.apple.com/documentation/uikit/uiviewcontroller/viewdidload\(\))

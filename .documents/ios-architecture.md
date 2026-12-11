@@ -55,3 +55,11 @@ Bu mimariyi anlamak:
 - Uygulama mimarisini doğru şekilde tasarlamamızı
 
 sağlar.
+
+## Kaynaklar
+
+- [UIKit uygulamalarında MVC yapısı | Apple Developer](https://developer.apple.com/documentation/uikit/about-app-development-with-uikit)
+- [View controller ile arayüzü yönetme | Apple Developer](https://developer.apple.com/documentation/uikit/displaying-and-managing-views-with-a-view-controller)
+- [SwiftUI | Apple Developer](https://developer.apple.com/documentation/swiftui)
+- [Swift Concurrency | Apple Developer](https://developer.apple.com/documentation/swift/concurrency)
+- [Combine | Apple Developer](https://developer.apple.com/documentation/combine)

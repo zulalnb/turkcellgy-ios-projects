@@ -4,7 +4,7 @@ Bu proje, iOS uygulamalarında bildirim mekanizmalarının kullanımını göste
 
 ## Ekran Görüntüleri
 
-<table>
+<table align="center">
   <tr>
     <td align="center" width="50%">
       <img src="./screenshots/home.png" alt="Ana sayfa" width="300" />

@@ -158,7 +158,7 @@ Xcode, iOS uygulama geliştirme sürecinin farklı aşamalarını tek bir ortamd
 - **Debug View Hierarchy:** Kullanıcı arayüzünün ve View hiyerarşisinin incelenmesi
 - **Organizer:** Uygulamanın arşivlenmesi ve dağıtımının yönetilmesi
 
-## Referanslar
+## Kaynaklar
 
 - [Apple Developer Program – Programs Overview](https://developer.apple.com/help/account/membership/programs-overview/)
 - [Certificates Overview](https://developer.apple.com/help/account/certificates/certificates-overview/)

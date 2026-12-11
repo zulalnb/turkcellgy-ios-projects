@@ -17,7 +17,7 @@ class WelcomeViewController: UIViewController {
         
         // Do any additional setup after loading the view.
         
-        lblFullname.text = fullname
+        lblFullname.text = "Hoşgeldin \(fullname ?? "")"
     }
     
     

@@ -384,3 +384,12 @@ Bu proje ile aşağıdaki konular üzerinde pratik yapılmıştır:
 Bu uygulamada liste verileri yalnızca çalışma zamanında bellekte tutulan `[String]` dizisinde saklanmaktadır. Uygulama kapatıldığında eklenen öğeler kalıcı olarak korunmaz.
 
 Ayrıca hücreler `dequeueReusableCell` yerine doğrudan `UITableViewCell()` oluşturularak hazırlanmıştır. Bu yöntem temel bir alıştırma için yeterlidir. Daha büyük listelerde hücreleri yeniden kullanmak performans ve bellek yönetimi açısından daha doğru bir yaklaşımdır.
+
+## Kaynaklar
+
+- [`UITableView` API referansı | Apple Developer](https://developer.apple.com/documentation/uikit/uitableview) — Tablo görünümü ve satırların gösterilmesi
+- [`UITableViewDataSource` API referansı | Apple Developer](https://developer.apple.com/documentation/uikit/uitableviewdatasource) — Satır sayısını belirleme ve hücreleri yapılandırma
+- [`UITableViewDelegate` API referansı | Apple Developer](https://developer.apple.com/documentation/uikit/uitableviewdelegate) — Tablo etkileşimleri ve satır davranışları
+- [`tableView(_:commit:forRowAt:)` API referansı | Apple Developer](https://developer.apple.com/documentation/uikit/uitableviewdatasource/tableview%28_%3Acommit%3Aforrowat%3A%29) — Kaydırarak satır silme işlemi
+- [`reloadData()` API referansı | Apple Developer](https://developer.apple.com/documentation/uikit/uitableview/reloaddata%28%29) — Veri değişikliğinden sonra tabloyu yenileme
+- [`UITextField` API referansı | Apple Developer](https://developer.apple.com/documentation/uikit/uitextfield) — Kullanıcıdan metin girişi alma

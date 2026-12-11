@@ -33,6 +33,14 @@ Bu projede iki adet `UITextField` oluşturulmuştur:
 
 Text field bileşenlerinin placeholder, arka plan rengi, metin rengi, kenarlık stili ve font özellikleri kod üzerinden ayarlanmıştır.
 
+Şifre alanında, kullanıcı tarafından girilen karakterleri gizlemek için `isSecureTextEntry` özelliği `true` olarak ayarlanmıştır:
+
+```swift
+tfPassword.isSecureTextEntry = true
+```
+
+Bu ayar, metin alanını parola girişi için uygun biçimde gösterir.
+
 ### UIButton
 
 Kullanıcının etkileşimde bulunabileceği bir buton oluşturmak için kullanılmıştır.
@@ -82,3 +90,11 @@ Bu sayede UIKit, autoresizing mask üzerinden otomatik constraint üretmek yerin
 - `UITextField` ve `UIButton` bileşenlerini yapılandırmak.
 - `NSLayoutConstraint` ile Auto Layout kullanmak.
 - Constraint'ler aracılığıyla bileşenler arasında konum ve boyut ilişkileri kurmak.
+
+## Kaynaklar
+
+- [`UITextField` API referansı | Apple Developer](https://developer.apple.com/documentation/uikit/uitextfield) — Metin alanı yapılandırması
+- [`isSecureTextEntry` API referansı | Apple Developer](https://developer.apple.com/documentation/uikit/uitextinputtraits/issecuretextentry) — Parola alanındaki metni gizleme
+- [`UIButton` API referansı | Apple Developer](https://developer.apple.com/documentation/uikit/uibutton) — Programatik buton oluşturma ve yapılandırma
+- [Auto Layout ile programatik constraint oluşturma | Apple Developer](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/AutolayoutPG/ProgrammaticallyCreatingConstraints.html) — Kodla Auto Layout kullanımı
+- [`translatesAutoresizingMaskIntoConstraints` API referansı | Apple Developer](https://developer.apple.com/documentation/uikit/uiview/translatesautoresizingmaskintoconstraints) — Otomatik constraint dönüşümünü yönetme
