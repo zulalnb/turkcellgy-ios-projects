@@ -4,6 +4,18 @@ Bu proje, UIKit içerisinde `UITabBarController` kullanarak sekmeli (tab bar) bi
 
 Storyboard üzerinden iki farklı View Controller, Tab Bar Controller'a bağlanarak kullanıcıların sekmeler arasında geçiş yapabileceği basit bir yapı oluşturulmuştur.
 
+## Ekran Görüntüsü
+
+<table align="center">
+  <tr>
+    <td align="center">
+      <img src="./screenshots/home.png" alt="Sekmeli arayüz" width="300" />
+      <br />
+      <strong>Sekmeli Arayüz</strong>
+    </td>
+  </tr>
+</table>
+
 ## Kullanılan Konseptler
 
 ### UITabBarController
@@ -58,3 +70,10 @@ Bu bağlantılar sayesinde ilgili View Controller'lar `UITabBarController` bile�
 - `UITabBarItem` ile sekme başlığı ve ikonu belirlemek.
 - Badge kullanarak sekmeler üzerinde bildirim göstermek.
 - Storyboard Relationship Segue bağlantılarını kullanmak.
+
+## Kaynaklar
+
+- [`UITabBarController` API referansı | Apple Developer](https://developer.apple.com/documentation/uikit/uitabbarcontroller)
+- [`UITabBarItem` API referansı | Apple Developer](https://developer.apple.com/documentation/uikit/uitabbaritem)
+- [Tab bar’lar için tasarım yönergeleri | Apple Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/tab-bars)
+- [SF Symbols | Apple Developer](https://developer.apple.com/sf-symbols/)

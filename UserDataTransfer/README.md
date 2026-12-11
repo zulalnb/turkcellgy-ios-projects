@@ -4,6 +4,12 @@ Bu proje, UIKit kullanılarak View Controller'lar arasında veri aktarımının 
 
 İlk ekranda kullanıcıdan ad, soyad ve giriş kodu alınır. Girilen kod `123` olduğunda kullanıcı ikinci ekrana yönlendirilir ve ad-soyad bilgisi ikinci ekranda görüntülenir.
 
+## Ekran Görüntüsü
+
+<p align="center">
+  <img src="./screenshots/app.gif" alt="Kullanıcı bilgisi aktarımı uygulama akışı" width="300" />
+</p>
+
 ## Kullanılan Konseptler
 
 ### IBOutlet ve IBAction
@@ -99,3 +105,10 @@ Böylece ilk ekranda girilen kullanıcı bilgisi ikinci ekranda görüntülenir.
 - `prepare(for:sender:)` metodunun çalışma mantığını anlamak.
 - Hedef View Controller'a property üzerinden veri aktarmak.
 - Optional property kullanımı ve UILabel üzerinden veri görüntülemek.
+
+## Kaynaklar
+
+- [View controller’ları gösterme ve gizleme | Apple Developer](https://developer.apple.com/documentation/uikit/showing-and-hiding-view-controllers)
+- [`prepare(for:sender:)` API referansı | Apple Developer](https://developer.apple.com/documentation/uikit/uiviewcontroller/prepare%28for%3Asender%3A%29)
+- [Segue sunumlarını özelleştirme ve view controller’lar arasında veri aktarma | Apple Developer](https://developer.apple.com/documentation/uikit/customizing-the-behavior-of-segue-based-presentations)
+- [View controller ile arayüzü yönetme | Apple Developer](https://developer.apple.com/documentation/uikit/displaying-and-managing-views-with-a-view-controller)

@@ -412,47 +412,25 @@ Uygulamanın veri akışı iki temel senaryo üzerinden düşünülebilir.
 
 **İlk açılışta:**
 
-```text
-105 Articles
-     |
-     v
- allArticles
-     |
-     v
-filteredArticles
-     |
-     v
- First 20 Articles
-     |
-     v
-loadedArticles
-     |
-     v
-  UITableView
+```mermaid
+flowchart TD
+    A["105 Articles"] --> B["allArticles"]
+    B --> C["filteredArticles"]
+    C --> D["First 20 Articles"]
+    D --> E["loadedArticles"]
+    E --> F["UITableView"]
 ```
 
 **Arama yapıldığında:**
 
-```text
-Search Text
-     |
-     v
- allArticles
-     |
-     v
-   Filter
-     |
-     v
-filteredArticles
-     |
-     v
- First 20 Results
-     |
-     v
-loadedArticles
-     |
-     v
-  UITableView
+```mermaid
+flowchart TD
+    A["Search Text"] --> B["allArticles"]
+    B --> C["Filter"]
+    C --> D["filteredArticles"]
+    D --> E["First 20 Results"]
+    E --> F["loadedArticles"]
+    F --> G["UITableView"]
 ```
 
 Kullanıcı aşağı kaydırdığında `filteredArticles` içerisindeki sonraki 20 öğe `loadedArticles` dizisine eklenir.

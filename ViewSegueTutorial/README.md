@@ -4,6 +4,18 @@ Bu proje, UIKit içerisinde Storyboard kullanarak View Controller'lar arasında 
 
 İlk ekranda bulunan butona basıldığında Show Segue aracılığıyla ikinci ekrana geçiş yapılır.
 
+## Ekran Görüntüsü
+
+<table align="center">
+  <tr>
+    <td align="center">
+      <img src="./screenshots/app.gif" alt="Ekranlar arası Show Segue geçişi" width="300" />
+      <br />
+      <strong>Show Segue ile Ekran Geçişi</strong>
+    </td>
+  </tr>
+</table>
+
 ## Kullanılan Konseptler
 
 ### UIStoryboardSegue
@@ -65,3 +77,10 @@ Projede iki farklı View Controller bulunmaktadır:
 - View Controller'lar arasında ekran geçişi gerçekleştirmek.
 - Show Segue'nin kullanımını ve çalışma mantığını öğrenmek.
 - UIKit içerisinde View Controller sunum yöntemlerini anlamak.
+
+## Kaynaklar
+
+- [View controller’ları gösterme ve gizleme | Apple Developer](https://developer.apple.com/documentation/uikit/showing-and-hiding-view-controllers)
+- [Segue sunum davranışını özelleştirme | Apple Developer](https://developer.apple.com/documentation/uikit/customizing-the-behavior-of-segue-based-presentations)
+- [`UIStoryboardSegue` API referansı | Apple Developer](https://developer.apple.com/documentation/uikit/uistoryboardsegue)
+- [`UIViewController` API referansı | Apple Developer](https://developer.apple.com/documentation/uikit/uiviewcontroller)
